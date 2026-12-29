@@ -1,5 +1,6 @@
-﻿Partial Class EnterQuickConnectID
-    Inherits System.Windows.Forms.Form
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+Partial Class EnterQuickConnectID
+    Inherits ModernForm
 
     'Das Formular überschreibt den Löschvorgang, um die Komponentenliste zu bereinigen.
     <System.Diagnostics.DebuggerNonUserCode()>
@@ -21,64 +22,98 @@
     'Das Bearbeiten mit dem Code-Editor ist nicht möglich.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Header = New Label()
+        Header = New HeadingLabel()
         QuickConnectID = New TextBox()
-        ConnectWithDSMButton = New Button()
+        QuickConnectIDBox = New FieldBox()
+        ConnectWithDSMButton = New ActionButton()
+        Actions = New FlowLayoutPanel()
+        Root = New TableLayoutPanel()
+        QuickConnectIDBox.SuspendLayout()
+        Actions.SuspendLayout()
+        Root.SuspendLayout()
         SuspendLayout()
         ' 
         ' Header
         ' 
-        Header.AutoSize = True
-        Header.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Header.Font = New Font("Microsoft Sans Serif", 20.0F, FontStyle.Bold)
-        Header.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Header.Location = New Point(11, 14)
-        Header.Name = "Header"
-        Header.Size = New Size(574, 46)
-        Header.TabIndex = 0
         Header.Text = "EnterQuickConnectID.Header"
+        Header.Name = "Header"
+        Header.TabIndex = 0
         ' 
         ' QuickConnectID
         ' 
-        QuickConnectID.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        QuickConnectID.Font = New Font("Microsoft Sans Serif", 9.0F, FontStyle.Bold)
-        QuickConnectID.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        QuickConnectID.Location = New Point(12, 198)
+        QuickConnectID.Font = Theme.UiFont(10.5F)
         QuickConnectID.Name = "QuickConnectID"
-        QuickConnectID.PlaceholderText = "EnterQuickConnectID.QuickConnectID.PlaceholderText"
-        QuickConnectID.Size = New Size(507, 28)
         QuickConnectID.TabIndex = 1
+        ' 
+        ' QuickConnectIDBox
+        ' 
+        QuickConnectIDBox.Controls.Add(QuickConnectID)
+        QuickConnectIDBox.Size = New Size(420, 40)
+        QuickConnectIDBox.Anchor = AnchorStyles.Left Or AnchorStyles.Right
+        QuickConnectIDBox.Margin = New Padding(0)
+        QuickConnectIDBox.Name = "QuickConnectIDBox"
+        QuickConnectIDBox.TabIndex = 2
         ' 
         ' ConnectWithDSMButton
         ' 
-        ConnectWithDSMButton.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        ConnectWithDSMButton.Font = New Font("Microsoft Sans Serif", 9.0F, FontStyle.Bold)
-        ConnectWithDSMButton.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        ConnectWithDSMButton.Location = New Point(525, 198)
+        ConnectWithDSMButton.Primary = True
+        ConnectWithDSMButton.Text = "Go"
         ConnectWithDSMButton.Name = "ConnectWithDSMButton"
-        ConnectWithDSMButton.Size = New Size(431, 42)
-        ConnectWithDSMButton.TabIndex = 2
-        ConnectWithDSMButton.Text = "EnterQuickConnectID.ConnectWithDSMButton"
-        ConnectWithDSMButton.UseVisualStyleBackColor = False
+        ConnectWithDSMButton.TabIndex = 3
+        ' 
+        ' Actions
+        ' 
+        Actions.AutoSize = True
+        Actions.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Actions.Controls.Add(ConnectWithDSMButton)
+        Actions.Anchor = AnchorStyles.Right
+        Actions.FlowDirection = FlowDirection.RightToLeft
+        Actions.Margin = New Padding(0, 18, 0, 0)
+        Actions.WrapContents = False
+        Actions.Name = "Actions"
+        Actions.TabIndex = 4
+        ' 
+        ' Root
+        ' 
+        Root.AutoSize = True
+        Root.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Root.ColumnCount = 1
+        Root.ColumnStyles.Add(New ColumnStyle())
+        Root.Controls.Add(Header, 0, 0)
+        Root.Controls.Add(QuickConnectIDBox, 0, 1)
+        Root.Controls.Add(Actions, 0, 2)
+        Root.RowCount = 3
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.Location = New Point(0, 0)
+        Root.Padding = New Padding(28, 18, 28, 26)
+        Root.Name = "Root"
+        Root.TabIndex = 5
         ' 
         ' EnterQuickConnectID
         ' 
-        AutoScaleDimensions = New SizeF(10.0F, 25.0F)
-        AutoScaleMode = AutoScaleMode.Font
-        BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        ClientSize = New Size(965, 252)
-        Controls.Add(ConnectWithDSMButton)
-        Controls.Add(QuickConnectID)
-        Controls.Add(Header)
-        ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        KeyPreview = True
+        AutoScaleDimensions = New SizeF(96F, 96F)
+        AutoScaleMode = AutoScaleMode.Dpi
+        AutoSize = True
+        AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Controls.Add(Root)
         Name = "EnterQuickConnectID"
         Text = "WebConnect.EnterQuickConnectID"
+        Root.ResumeLayout(False)
+        Root.PerformLayout()
+        Actions.ResumeLayout(False)
+        Actions.PerformLayout()
+        QuickConnectIDBox.ResumeLayout(False)
+        QuickConnectIDBox.PerformLayout()
         ResumeLayout(False)
         PerformLayout()
     End Sub
 
-    Friend WithEvents Header As Label
+    Friend WithEvents Header As HeadingLabel
     Friend WithEvents QuickConnectID As TextBox
-    Friend WithEvents ConnectWithDSMButton As Button
+    Friend WithEvents QuickConnectIDBox As FieldBox
+    Friend WithEvents ConnectWithDSMButton As ActionButton
+    Friend WithEvents Actions As FlowLayoutPanel
+    Friend WithEvents Root As TableLayoutPanel
 End Class

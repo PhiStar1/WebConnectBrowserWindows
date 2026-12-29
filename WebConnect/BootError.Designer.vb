@@ -1,5 +1,6 @@
-﻿Partial Class BootError
-    Inherits System.Windows.Forms.Form
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+Partial Class BootError
+    Inherits ModernForm
 
     'Das Formular überschreibt den Löschvorgang, um die Komponentenliste zu bereinigen.
     <System.Diagnostics.DebuggerNonUserCode()>
@@ -22,92 +23,86 @@
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(BootError))
-        Label1 = New Label()
-        Button1 = New Button()
-        Button2 = New Button()
-        Label2 = New Label()
-        Label3 = New Label()
+        Label3 = New BodyLabel()
+        Button2 = New ActionButton()
+        Button1 = New ActionButton()
+        Actions = New FlowLayoutPanel()
+        Root = New TableLayoutPanel()
+        Actions.SuspendLayout()
+        Root.SuspendLayout()
         SuspendLayout()
-        ' 
-        ' Label1
-        ' 
-        Label1.AutoSize = True
-        Label1.Font = New Font("Microsoft Sans Serif", 9F, FontStyle.Bold)
-        Label1.Location = New Point(228, 9)
-        Label1.Margin = New Padding(1, 0, 1, 0)
-        Label1.Name = "Label1"
-        Label1.Size = New Size(0, 22)
-        Label1.TabIndex = 0
-        ' 
-        ' Button1
-        ' 
-        Button1.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Button1.Font = New Font("Microsoft Sans Serif", 9F, FontStyle.Bold)
-        Button1.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Button1.Location = New Point(-1, 236)
-        Button1.Margin = New Padding(1, 2, 1, 2)
-        Button1.Name = "Button1"
-        Button1.Size = New Size(400, 50)
-        Button1.TabIndex = 1
-        Button1.Text = "Terminate"
-        Button1.UseVisualStyleBackColor = False
-        ' 
-        ' Button2
-        ' 
-        Button2.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Button2.Font = New Font("Microsoft Sans Serif", 9F, FontStyle.Bold)
-        Button2.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Button2.Location = New Point(389, 236)
-        Button2.Margin = New Padding(1, 2, 1, 2)
-        Button2.Name = "Button2"
-        Button2.Size = New Size(430, 50)
-        Button2.TabIndex = 3
-        Button2.Text = "Try again"
-        Button2.UseVisualStyleBackColor = False
-        ' 
-        ' Label2
-        ' 
-        Label2.AutoSize = True
-        Label2.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Label2.Location = New Point(232, 23)
-        Label2.Name = "Label2"
-        Label2.Size = New Size(0, 25)
-        Label2.TabIndex = 5
         ' 
         ' Label3
         ' 
-        Label3.AutoSize = True
-        Label3.ForeColor = SystemColors.ButtonFace
-        Label3.Location = New Point(28, 21)
-        Label3.Name = "Label3"
-        Label3.Size = New Size(508, 125)
-        Label3.TabIndex = 6
         Label3.Text = resources.GetString("Label3.Text")
+        Label3.Name = "Label3"
+        Label3.TabIndex = 0
+        ' 
+        ' Button2
+        ' 
+        Button2.Primary = True
+        Button2.Text = "Try again"
+        Button2.Name = "Button2"
+        Button2.TabIndex = 1
+        ' 
+        ' Button1
+        ' 
+        Button1.Text = "Terminate"
+        Button1.Name = "Button1"
+        Button1.TabIndex = 2
+        ' 
+        ' Actions
+        ' 
+        Actions.AutoSize = True
+        Actions.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Actions.Controls.Add(Button2)
+        Actions.Controls.Add(Button1)
+        Actions.Anchor = AnchorStyles.Right
+        Actions.FlowDirection = FlowDirection.RightToLeft
+        Actions.Margin = New Padding(0, 18, 0, 0)
+        Actions.WrapContents = False
+        Actions.Name = "Actions"
+        Actions.TabIndex = 3
+        ' 
+        ' Root
+        ' 
+        Root.AutoSize = True
+        Root.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Root.ColumnCount = 1
+        Root.ColumnStyles.Add(New ColumnStyle())
+        Root.Controls.Add(Label3, 0, 0)
+        Root.Controls.Add(Actions, 0, 1)
+        Root.RowCount = 2
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.Location = New Point(0, 64)
+        Root.Padding = New Padding(28, 0, 28, 26)
+        Root.Name = "Root"
+        Root.TabIndex = 4
         ' 
         ' BootError
         ' 
-        AutoScaleDimensions = New SizeF(10F, 25F)
-        AutoScaleMode = AutoScaleMode.Font
-        BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        ClientSize = New Size(816, 282)
+        AutoScaleDimensions = New SizeF(96F, 96F)
+        AutoScaleMode = AutoScaleMode.Dpi
         ControlBox = False
-        Controls.Add(Label3)
-        Controls.Add(Label2)
-        Controls.Add(Button2)
-        Controls.Add(Button1)
-        Controls.Add(Label1)
-        KeyPreview = True
-        Margin = New Padding(1, 2, 1, 2)
-        Name = "BootError"
         StartPosition = FormStartPosition.CenterScreen
+        AutoSize = True
+        AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Controls.Add(Root)
+        ShowTitle = True
+        Name = "BootError"
         Text = "Can't boot WebConnect Application for Windows"
+        Root.ResumeLayout(False)
+        Root.PerformLayout()
+        Actions.ResumeLayout(False)
+        Actions.PerformLayout()
         ResumeLayout(False)
         PerformLayout()
     End Sub
 
-    Friend WithEvents Label1 As Label
-    Friend WithEvents Button1 As Button
-    Friend WithEvents Button2 As Button
-    Friend WithEvents Label2 As Label
-    Friend WithEvents Label3 As Label
+    Friend WithEvents Label3 As BodyLabel
+    Friend WithEvents Button2 As ActionButton
+    Friend WithEvents Button1 As ActionButton
+    Friend WithEvents Actions As FlowLayoutPanel
+    Friend WithEvents Root As TableLayoutPanel
 End Class

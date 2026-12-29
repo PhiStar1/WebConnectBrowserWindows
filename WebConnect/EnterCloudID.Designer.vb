@@ -1,7 +1,6 @@
-﻿Imports Windows.Win32.UI
-
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class EnterCloudID
-    Inherits System.Windows.Forms.Form
+    Inherits ModernForm
 
     'Das Formular überschreibt den Löschvorgang, um die Komponentenliste zu bereinigen.
     <System.Diagnostics.DebuggerNonUserCode()>
@@ -23,64 +22,98 @@ Partial Class EnterCloudID
     'Das Bearbeiten mit dem Code-Editor ist nicht möglich.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Header = New Label()
+        Header = New HeadingLabel()
         CloudID = New TextBox()
-        ConnectWithCloudIDButton = New Button()
+        CloudIDBox = New FieldBox()
+        ConnectWithCloudIDButton = New ActionButton()
+        Actions = New FlowLayoutPanel()
+        Root = New TableLayoutPanel()
+        CloudIDBox.SuspendLayout()
+        Actions.SuspendLayout()
+        Root.SuspendLayout()
         SuspendLayout()
         ' 
         ' Header
         ' 
-        Header.AutoSize = True
-        Header.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Header.Font = New Font("Microsoft Sans Serif", 20.0F, FontStyle.Bold, GraphicsUnit.Point)
-        Header.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Header.Location = New Point(11, 14)
-        Header.Name = "Header"
-        Header.Size = New Size(419, 46)
-        Header.TabIndex = 0
         Header.Text = "EnterCloudID.Header"
+        Header.Name = "Header"
+        Header.TabIndex = 0
         ' 
         ' CloudID
         ' 
-        CloudID.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        CloudID.Font = New Font("Microsoft Sans Serif", 9.0F, FontStyle.Bold, GraphicsUnit.Point)
-        CloudID.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        CloudID.Location = New Point(12, 198)
+        CloudID.Font = Theme.UiFont(10.5F)
         CloudID.Name = "CloudID"
-        CloudID.PlaceholderText = "EnterCloudID.CloudID"
-        CloudID.Size = New Size(657, 28)
         CloudID.TabIndex = 1
+        ' 
+        ' CloudIDBox
+        ' 
+        CloudIDBox.Controls.Add(CloudID)
+        CloudIDBox.Size = New Size(420, 40)
+        CloudIDBox.Anchor = AnchorStyles.Left Or AnchorStyles.Right
+        CloudIDBox.Margin = New Padding(0)
+        CloudIDBox.Name = "CloudIDBox"
+        CloudIDBox.TabIndex = 2
         ' 
         ' ConnectWithCloudIDButton
         ' 
-        ConnectWithCloudIDButton.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        ConnectWithCloudIDButton.Font = New Font("Microsoft Sans Serif", 9.0F, FontStyle.Bold, GraphicsUnit.Point)
-        ConnectWithCloudIDButton.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        ConnectWithCloudIDButton.Location = New Point(676, 198)
+        ConnectWithCloudIDButton.Primary = True
+        ConnectWithCloudIDButton.Text = "Go"
         ConnectWithCloudIDButton.Name = "ConnectWithCloudIDButton"
-        ConnectWithCloudIDButton.Size = New Size(391, 42)
-        ConnectWithCloudIDButton.TabIndex = 2
-        ConnectWithCloudIDButton.Text = "EnterCloudID.ConnectWithCloudIDButton"
-        ConnectWithCloudIDButton.UseVisualStyleBackColor = False
+        ConnectWithCloudIDButton.TabIndex = 3
+        ' 
+        ' Actions
+        ' 
+        Actions.AutoSize = True
+        Actions.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Actions.Controls.Add(ConnectWithCloudIDButton)
+        Actions.Anchor = AnchorStyles.Right
+        Actions.FlowDirection = FlowDirection.RightToLeft
+        Actions.Margin = New Padding(0, 18, 0, 0)
+        Actions.WrapContents = False
+        Actions.Name = "Actions"
+        Actions.TabIndex = 4
+        ' 
+        ' Root
+        ' 
+        Root.AutoSize = True
+        Root.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Root.ColumnCount = 1
+        Root.ColumnStyles.Add(New ColumnStyle())
+        Root.Controls.Add(Header, 0, 0)
+        Root.Controls.Add(CloudIDBox, 0, 1)
+        Root.Controls.Add(Actions, 0, 2)
+        Root.RowCount = 3
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.Location = New Point(0, 0)
+        Root.Padding = New Padding(28, 18, 28, 26)
+        Root.Name = "Root"
+        Root.TabIndex = 5
         ' 
         ' EnterCloudID
         ' 
-        AutoScaleDimensions = New SizeF(10.0F, 25.0F)
-        AutoScaleMode = AutoScaleMode.Font
-        BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        ClientSize = New Size(1075, 252)
-        Controls.Add(ConnectWithCloudIDButton)
-        Controls.Add(CloudID)
-        Controls.Add(Header)
-        ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        KeyPreview = True
+        AutoScaleDimensions = New SizeF(96F, 96F)
+        AutoScaleMode = AutoScaleMode.Dpi
+        AutoSize = True
+        AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Controls.Add(Root)
         Name = "EnterCloudID"
         Text = "WebConnect.EnterCloudID"
+        Root.ResumeLayout(False)
+        Root.PerformLayout()
+        Actions.ResumeLayout(False)
+        Actions.PerformLayout()
+        CloudIDBox.ResumeLayout(False)
+        CloudIDBox.PerformLayout()
         ResumeLayout(False)
         PerformLayout()
     End Sub
 
-    Friend WithEvents Header As Label
+    Friend WithEvents Header As HeadingLabel
     Friend WithEvents CloudID As TextBox
-    Friend WithEvents ConnectWithCloudIDButton As Button
+    Friend WithEvents CloudIDBox As FieldBox
+    Friend WithEvents ConnectWithCloudIDButton As ActionButton
+    Friend WithEvents Actions As FlowLayoutPanel
+    Friend WithEvents Root As TableLayoutPanel
 End Class

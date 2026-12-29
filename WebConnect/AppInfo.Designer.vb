@@ -1,5 +1,6 @@
-﻿Public Class AppInfo
-    Inherits System.Windows.Forms.Form
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+Partial Class AppInfo
+    Inherits ModernForm
 
     'Das Formular überschreibt den Löschvorgang, um die Komponentenliste zu bereinigen.
     <System.Diagnostics.DebuggerNonUserCode()>
@@ -21,129 +22,166 @@
     'Das Bearbeiten mit dem Code-Editor ist nicht möglich.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Description = New Label()
+        Description = New BodyLabel()
+        AppName = New HeadingLabel()
         TwitchLink = New LinkLabel()
         YouTubeLink = New LinkLabel()
         TikTokLink = New LinkLabel()
         InstagramLink = New LinkLabel()
-        ExitAppInfo = New Button()
-        VersionInfo = New RichTextBox()
+        SideLayout = New TableLayoutPanel()
+        Picture = New GlobeView()
+        SidePanel = New Panel()
+        VersionInfo = New InfoText()
+        ExitAppInfo = New CloseButton()
+        SideLayout.SuspendLayout()
+        SidePanel.SuspendLayout()
         SuspendLayout()
         ' 
         ' Description
         ' 
-        Description.AutoSize = True
-        Description.Font = New Font("Microsoft Sans Serif", 10.0F, FontStyle.Bold, GraphicsUnit.Point)
-        Description.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Description.Location = New Point(13, 10)
+        Description.Visible = False
         Description.Name = "Description"
-        Description.Size = New Size(0, 25)
         Description.TabIndex = 0
+        ' 
+        ' AppName
+        ' 
+        AppName.Font = Theme.HeadingFont(24)
+        AppName.Margin = New Padding(2, 0, 0, 14)
+        AppName.Text = "WebConnect"
+        AppName.Name = "AppName"
+        AppName.TabIndex = 1
         ' 
         ' TwitchLink
         ' 
+        TwitchLink.ActiveLinkColor = Theme.AccentHover
         TwitchLink.AutoSize = True
-        TwitchLink.Font = New Font("Microsoft Sans Serif", 10.0F, FontStyle.Bold, GraphicsUnit.Point)
-        TwitchLink.LinkColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        TwitchLink.Location = New Point(13, 851)
-        TwitchLink.Margin = New Padding(2, 0, 2, 0)
+        TwitchLink.LinkBehavior = LinkBehavior.HoverUnderline
+        TwitchLink.LinkColor = Theme.Accent
+        TwitchLink.Margin = New Padding(0, 0, 0, 7)
+        TwitchLink.Text = "TwitchLink"
         TwitchLink.Name = "TwitchLink"
-        TwitchLink.Size = New Size(196, 25)
-        TwitchLink.TabIndex = 1
-        TwitchLink.TabStop = True
-        TwitchLink.Text = "AppInfo.TwitchLink"
+        TwitchLink.TabIndex = 2
         ' 
         ' YouTubeLink
         ' 
+        YouTubeLink.ActiveLinkColor = Theme.AccentHover
         YouTubeLink.AutoSize = True
-        YouTubeLink.Font = New Font("Microsoft Sans Serif", 10.0F, FontStyle.Bold, GraphicsUnit.Point)
-        YouTubeLink.LinkColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        YouTubeLink.Location = New Point(13, 878)
-        YouTubeLink.Margin = New Padding(2, 0, 2, 0)
+        YouTubeLink.LinkBehavior = LinkBehavior.HoverUnderline
+        YouTubeLink.LinkColor = Theme.Accent
+        YouTubeLink.Margin = New Padding(0, 0, 0, 7)
+        YouTubeLink.Text = "YouTubeLink"
         YouTubeLink.Name = "YouTubeLink"
-        YouTubeLink.Size = New Size(221, 25)
-        YouTubeLink.TabIndex = 2
-        YouTubeLink.TabStop = True
-        YouTubeLink.Text = "AppInfo.YouTubeLink"
+        YouTubeLink.TabIndex = 3
         ' 
         ' TikTokLink
         ' 
+        TikTokLink.ActiveLinkColor = Theme.AccentHover
         TikTokLink.AutoSize = True
-        TikTokLink.Font = New Font("Microsoft Sans Serif", 10.0F, FontStyle.Bold, GraphicsUnit.Point)
-        TikTokLink.LinkColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        TikTokLink.Location = New Point(13, 905)
-        TikTokLink.Margin = New Padding(2, 0, 2, 0)
+        TikTokLink.LinkBehavior = LinkBehavior.HoverUnderline
+        TikTokLink.LinkColor = Theme.Accent
+        TikTokLink.Margin = New Padding(0, 0, 0, 7)
+        TikTokLink.Text = "TikTokLink"
         TikTokLink.Name = "TikTokLink"
-        TikTokLink.Size = New Size(200, 25)
-        TikTokLink.TabIndex = 3
-        TikTokLink.TabStop = True
-        TikTokLink.Text = "AppInfo.TikTokLink"
+        TikTokLink.TabIndex = 4
         ' 
         ' InstagramLink
         ' 
+        InstagramLink.ActiveLinkColor = Theme.AccentHover
         InstagramLink.AutoSize = True
-        InstagramLink.Font = New Font("Microsoft Sans Serif", 10.0F, FontStyle.Bold, GraphicsUnit.Point)
-        InstagramLink.LinkColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        InstagramLink.Location = New Point(13, 932)
-        InstagramLink.Margin = New Padding(2, 0, 2, 0)
+        InstagramLink.LinkBehavior = LinkBehavior.HoverUnderline
+        InstagramLink.LinkColor = Theme.Accent
+        InstagramLink.Margin = New Padding(0, 0, 0, 7)
+        InstagramLink.Text = "InstagramLink"
         InstagramLink.Name = "InstagramLink"
-        InstagramLink.Size = New Size(228, 25)
-        InstagramLink.TabIndex = 4
-        InstagramLink.TabStop = True
-        InstagramLink.Text = "AppInfo.InstagramLink"
+        InstagramLink.TabIndex = 5
         ' 
-        ' ExitAppInfo
+        ' SideLayout
         ' 
-        ExitAppInfo.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
-        ExitAppInfo.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        ExitAppInfo.Font = New Font("Microsoft Sans Serif", 10.0F, FontStyle.Bold, GraphicsUnit.Point)
-        ExitAppInfo.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        ExitAppInfo.Location = New Point(13, 986)
-        ExitAppInfo.Name = "ExitAppInfo"
-        ExitAppInfo.Size = New Size(1108, 65)
-        ExitAppInfo.TabIndex = 5
-        ExitAppInfo.Text = "AppInfo.ExitAppInfo"
-        ExitAppInfo.UseVisualStyleBackColor = False
+        SideLayout.AutoSize = True
+        SideLayout.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        SideLayout.ColumnCount = 1
+        SideLayout.ColumnStyles.Add(New ColumnStyle())
+        SideLayout.Controls.Add(AppName, 0, 0)
+        SideLayout.Controls.Add(TwitchLink, 0, 1)
+        SideLayout.Controls.Add(YouTubeLink, 0, 2)
+        SideLayout.Controls.Add(TikTokLink, 0, 3)
+        SideLayout.Controls.Add(InstagramLink, 0, 4)
+        SideLayout.Controls.Add(Description, 0, 5)
+        SideLayout.RowCount = 6
+        SideLayout.RowStyles.Add(New RowStyle())
+        SideLayout.RowStyles.Add(New RowStyle())
+        SideLayout.RowStyles.Add(New RowStyle())
+        SideLayout.RowStyles.Add(New RowStyle())
+        SideLayout.RowStyles.Add(New RowStyle())
+        SideLayout.RowStyles.Add(New RowStyle())
+        SideLayout.Location = New Point(30, 30)
+        SideLayout.Name = "SideLayout"
+        SideLayout.TabIndex = 6
+        ' 
+        ' Picture
+        ' 
+        Picture.Dock = DockStyle.Bottom
+        Picture.Horizon = 1.25F
+        Picture.Size = New Size(320, 300)
+        Picture.Name = "Picture"
+        Picture.TabIndex = 7
+        ' 
+        ' SidePanel
+        ' 
+        SidePanel.Controls.Add(SideLayout)
+        SidePanel.Controls.Add(Picture)
+        SidePanel.BackColor = Theme.Chrome
+        SidePanel.Dock = DockStyle.Left
+        SidePanel.Size = New Size(320, 540)
+        SidePanel.Name = "SidePanel"
+        SidePanel.TabIndex = 8
         ' 
         ' VersionInfo
         ' 
-        VersionInfo.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        VersionInfo.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        VersionInfo.Location = New Point(0, -4)
+        VersionInfo.BackColor = Theme.Surface
+        VersionInfo.KeyValues = True
+        VersionInfo.Location = New Point(350, 72)
+        VersionInfo.Size = New Size(500, 446)
         VersionInfo.Name = "VersionInfo"
-        VersionInfo.ReadOnly = True
-        VersionInfo.Size = New Size(1132, 841)
-        VersionInfo.TabIndex = 6
-        VersionInfo.Text = "AppInfo.VersionInfo"
+        VersionInfo.TabIndex = 9
+        ' 
+        ' ExitAppInfo
+        ' 
+        ExitAppInfo.Text = "OK"
+        ExitAppInfo.Name = "ExitAppInfo"
+        ExitAppInfo.TabIndex = 10
         ' 
         ' AppInfo
         ' 
-        AutoScaleDimensions = New SizeF(13.0F, 25.0F)
-        AutoScaleMode = AutoScaleMode.Font
-        BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        ClientSize = New Size(1134, 1064)
-        ControlBox = False
-        Controls.Add(VersionInfo)
+        AutoScaleDimensions = New SizeF(96F, 96F)
+        AutoScaleMode = AutoScaleMode.Dpi
+        AcceptButton = ExitAppInfo
+        CancelButton = ExitAppInfo
+        ClientSize = New Size(860, 540)
         Controls.Add(ExitAppInfo)
-        Controls.Add(InstagramLink)
-        Controls.Add(TikTokLink)
-        Controls.Add(YouTubeLink)
-        Controls.Add(TwitchLink)
-        Controls.Add(Description)
-        Font = New Font("Microsoft Sans Serif", 10.0F, FontStyle.Bold, GraphicsUnit.Point)
-        KeyPreview = True
-        Location = New Point(9, 7)
+        Controls.Add(VersionInfo)
+        Controls.Add(SidePanel)
+        ShowTitle = True
+        TitleLeft = 350
         Name = "AppInfo"
         Text = "WebConnect.AppInfo"
+        SidePanel.ResumeLayout(False)
+        SidePanel.PerformLayout()
+        SideLayout.ResumeLayout(False)
+        SideLayout.PerformLayout()
         ResumeLayout(False)
         PerformLayout()
     End Sub
 
-    Friend WithEvents Description As Label
+    Friend WithEvents Description As BodyLabel
+    Friend WithEvents AppName As HeadingLabel
     Friend WithEvents TwitchLink As LinkLabel
     Friend WithEvents YouTubeLink As LinkLabel
     Friend WithEvents TikTokLink As LinkLabel
     Friend WithEvents InstagramLink As LinkLabel
-    Friend WithEvents ExitAppInfo As Button
-    Friend WithEvents VersionInfo As RichTextBox
+    Friend WithEvents SideLayout As TableLayoutPanel
+    Friend WithEvents Picture As GlobeView
+    Friend WithEvents SidePanel As Panel
+    Friend WithEvents VersionInfo As InfoText
+    Friend WithEvents ExitAppInfo As CloseButton
 End Class

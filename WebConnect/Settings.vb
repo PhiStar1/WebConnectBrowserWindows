@@ -47,6 +47,10 @@ Public Class Settings
             Me.Text = "Einstellungen"
             DisplaySettings.Text = "Anzeigeeinstellungen"
             Language.Text = "Sprache"
+            ThemeChoice.Text = "Design"
+            ThemeAuto.Text = "System"
+            ThemeLight.Text = "Hell"
+            ThemeDark.Text = "Dunkel"
             DefaultSearchEngine.Text = "Standard-Suchmaschine"
             MagicAILinkButton.Text = "MagicAI Link"
             DefaultChatBot.Text = "Standard-KI-ChatBot"
@@ -363,6 +367,10 @@ v2024.09.01
             Me.Text = "Settings"
             DisplaySettings.Text = "Display Settings"
             Language.Text = "Language"
+            ThemeChoice.Text = "Theme"
+            ThemeAuto.Text = "System"
+            ThemeLight.Text = "Light"
+            ThemeDark.Text = "Dark"
             DefaultSearchEngine.Text = "Default Search Engine"
             MagicAILinkButton.Text = "Magic AI Link"
             DefaultChatBot.Text = "Default AI Chatbot"
@@ -692,10 +700,16 @@ v. 2024.09.01
 
         End If
         If Form1.Language = "es" Then
+            VersionInfo.Text = "Versión de software instalada actualmente:"
+            SoftwareUpdate.Text = "Actualización de software"
             Terminate.Text = "Salir"
             Me.Text = "Ajustes"
             DisplaySettings.Text = "Ajustes de pantalla"
             Language.Text = "Idioma"
+            ThemeChoice.Text = "Tema"
+            ThemeAuto.Text = "Sistema"
+            ThemeLight.Text = "Claro"
+            ThemeDark.Text = "Oscuro"
             DefaultSearchEngine.Text = "Motor de búsqueda predeterminado"
             MagicAILinkButton.Text = "Magic AI Link"
             DefaultChatBot.Text = "Chatbot AI predeterminado"
@@ -910,6 +924,10 @@ v2024.11.07
             Me.Text = "Paramètres"
             DisplaySettings.Text = "Paramètres d'affichage"
             Language.Text = "Langue"
+            ThemeChoice.Text = "Thème"
+            ThemeAuto.Text = "Système"
+            ThemeLight.Text = "Clair"
+            ThemeDark.Text = "Sombre"
             DefaultSearchEngine.Text = "Moteur de recherche par défaut"
             MagicAILinkButton.Text = "Magic AI Link"
             DefaultChatBot.Text = "Chatbot IA par défaut"
@@ -1190,6 +1208,10 @@ v. 2024.09.01
             Me.Text = "Impostazioni"
             DisplaySettings.Text = "Impostazioni di visualizzazione"
             Language.Text = "Lingua"
+            ThemeChoice.Text = "Tema"
+            ThemeAuto.Text = "Sistema"
+            ThemeLight.Text = "Chiaro"
+            ThemeDark.Text = "Scuro"
             DefaultSearchEngine.Text = "Motore di ricerca predefinito"
             MagicAILinkButton.Text = "Magic AI Link"
             DefaultChatBot.Text = "Chatbot AI predefinito"
@@ -1482,6 +1504,10 @@ v2024.09.01
             Me.Text = "Ayarlar"
             DisplaySettings.Text = "Görüntü Ayarları"
             Language.Text = "Dil"
+            ThemeChoice.Text = "Tema"
+            ThemeAuto.Text = "Sistem"
+            ThemeLight.Text = "Açık"
+            ThemeDark.Text = "Koyu"
             DefaultSearchEngine.Text = "Varsayılan Arama Motoru"
             MagicAILinkButton.Text = "Magic AI Link"
             DefaultChatBot.Text = "Varsayılan AI Sohbet Robotu"
@@ -1853,50 +1879,31 @@ v2024.09.01
         Timer.Interval = 2000
         Timer.Stop()
         ' WebConnectAdminSoftware.Visible = False
-        UIArrangement()
+        'Aktuelle Sprache hervorheben
+        German.Checked = Form1.Language = "de"
+        English.Checked = Form1.Language = "en"
+        Español.Checked = Form1.Language = "es"
+        Français.Checked = Form1.Language = "fr"
+        Italiano.Checked = Form1.Language = "it"
+        Türkçe.Checked = Form1.Language = "tr"
+        MarkTheme()
     End Sub
-    Public Sub UIArrangement()
-        German.Left = Language.Right + 20
-        English.Left = German.Right + 10
-        Español.Left = Language.Right + 20
-        Français.Left = Español.Right + 10
-        Italiano.Left = Language.Right + 20
-        Türkçe.Left = Italiano.Right + 10
-        GoogleDefault.Left = DefaultSearchEngine.Right + 20
-        BingDefault.Left = DefaultSearchEngine.Right + 20
-        While German.Left < GoogleDefault.Left
-            German.Left += 1
-            English.Left += 1
-            Español.Left += 1
-            Français.Left += 1
-            Italiano.Left += 1
-            Türkçe.Left += 1
-        End While
-        While GoogleDefault.Left < German.Left
-            GoogleDefault.Left += 1
-            BingDefault.Left += 1
-        End While
-        MicrosoftCopilotRadioButton.Left = DefaultChatBot.Right + 20
-        GoogleGeminiRadioButton.Left = DefaultChatBot.Right + 20
-        ChatGPTRadioButton.Left = DefaultChatBot.Right + 20
-        While Changelog.Left < VersionInfo.Right Or Changelog.Left < Version.Right Or Changelog.Left < SearchForUpdatesOnApplicationBoot.Right Or Changelog.Left < SearchForSoftwareUpdate.Right Or Changelog.Left < AutoUpdateEdgeEngineInfo.Right
-            Changelog.Left += 1
-        End While
-        If Me.ClientSize.Width < Changelog.Right Then
-            ' Fenster so breit machen, dass Changelog ganz reinpasst
-            Me.ClientSize = New Size(Changelog.Right, Me.ClientSize.Height)
-        End If
-
-        ' --- SoftwareUpdate prüfen ---
-        If SoftwareUpdate.Right < Changelog.Right Then
-            SoftwareUpdate.Width = Changelog.Right - SoftwareUpdate.Left
-        End If
-        While SearchForSoftwareUpdate.Right < Changelog.Left
-            SearchForSoftwareUpdate.Width += 1
-        End While
-        While SearchForSoftwareUpdate.Right > Changelog.Left
-            SearchForSoftwareUpdate.Width -= 1
-        End While
+    Private Sub MarkTheme()
+        ThemeAuto.Checked = Theme.Mode = ThemeMode.Auto
+        ThemeLight.Checked = Theme.Mode = ThemeMode.Light
+        ThemeDark.Checked = Theme.Mode = ThemeMode.Dark
+    End Sub
+    Private Sub ThemeAuto_Click(sender As Object, e As EventArgs) Handles ThemeAuto.Click
+        Theme.Mode = ThemeMode.Auto
+        MarkTheme()
+    End Sub
+    Private Sub ThemeLight_Click(sender As Object, e As EventArgs) Handles ThemeLight.Click
+        Theme.Mode = ThemeMode.Light
+        MarkTheme()
+    End Sub
+    Private Sub ThemeDark_Click(sender As Object, e As EventArgs) Handles ThemeDark.Click
+        Theme.Mode = ThemeMode.Dark
+        MarkTheme()
     End Sub
     Private Sub Label2_Click(sender As Object, e As EventArgs) Handles Terminate.Click
         Me.Close()

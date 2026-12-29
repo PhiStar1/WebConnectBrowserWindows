@@ -1,5 +1,6 @@
-﻿Partial Class ConnectToNAS
-    Inherits System.Windows.Forms.Form
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+Partial Class ConnectToNAS
+    Inherits ModernForm
 
     'Das Formular überschreibt den Löschvorgang, um die Komponentenliste zu bereinigen.
     <System.Diagnostics.DebuggerNonUserCode()>
@@ -21,158 +22,178 @@
     'Das Bearbeiten mit dem Code-Editor ist nicht möglich.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Cancel = New Label()
-        ManualConnection = New Label()
-        Header = New Label()
-        Synology = New Button()
-        WesternDigital = New Button()
-        Buffalo = New Button()
-        QNAP = New Button()
-        FRITZNAS = New Button()
-        Asustor = New Button()
+        Header = New HeadingLabel()
+        Synology = New AppTile()
+        QNAP = New AppTile()
+        Buffalo = New AppTile()
+        WesternDigital = New AppTile()
+        Asustor = New AppTile()
+        FRITZNAS = New AppTile()
+        Tiles = New TableLayoutPanel()
+        ManualConnection = New ActionButton()
+        Cancel = New ActionButton()
+        Actions = New TableLayoutPanel()
+        Root = New TableLayoutPanel()
+        Tiles.SuspendLayout()
+        Actions.SuspendLayout()
+        Root.SuspendLayout()
         SuspendLayout()
-        ' 
-        ' Cancel
-        ' 
-        Cancel.AutoSize = True
-        Cancel.BorderStyle = BorderStyle.FixedSingle
-        Cancel.FlatStyle = FlatStyle.Popup
-        Cancel.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Cancel.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Cancel.Location = New Point(739, 241)
-        Cancel.Name = "Cancel"
-        Cancel.RightToLeft = RightToLeft.Yes
-        Cancel.Size = New Size(194, 22)
-        Cancel.TabIndex = 30
-        Cancel.Text = "ConnectToNAS.Cancel"
-        Cancel.TextAlign = ContentAlignment.MiddleRight
-        ' 
-        ' ManualConnection
-        ' 
-        ManualConnection.AutoSize = True
-        ManualConnection.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        ManualConnection.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        ManualConnection.Location = New Point(12, 236)
-        ManualConnection.Name = "ManualConnection"
-        ManualConnection.Size = New Size(286, 20)
-        ManualConnection.TabIndex = 29
-        ManualConnection.Text = "ConnectToNAS.ManualConnection"
         ' 
         ' Header
         ' 
-        Header.AutoSize = True
-        Header.Font = New Font("Microsoft Sans Serif", 20F, FontStyle.Bold)
-        Header.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Header.Location = New Point(12, 9)
-        Header.Name = "Header"
-        Header.Size = New Size(460, 46)
-        Header.TabIndex = 18
+        Header.Margin = New Padding(23, 0, 36, 10)
         Header.Text = "ConnectToNAS.Header"
+        Header.Name = "Header"
+        Header.TabIndex = 0
         ' 
         ' Synology
         ' 
-        Synology.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Synology.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Synology.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Synology.Location = New Point(12, 147)
+        Synology.BrandColor = Color.FromArgb(60, 70, 80)
+        Synology.Logo = "synology"
+        Synology.Text = "Synology"
         Synology.Name = "Synology"
-        Synology.Size = New Size(222, 33)
-        Synology.TabIndex = 31
-        Synology.Text = "ConnectToNAS.Synology"
-        Synology.UseVisualStyleBackColor = False
-        ' 
-        ' WesternDigital
-        ' 
-        WesternDigital.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        WesternDigital.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        WesternDigital.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        WesternDigital.Location = New Point(663, 147)
-        WesternDigital.Name = "WesternDigital"
-        WesternDigital.Size = New Size(270, 33)
-        WesternDigital.TabIndex = 32
-        WesternDigital.Text = "ConnectToNAS.WesternDigital"
-        WesternDigital.UseVisualStyleBackColor = False
-        ' 
-        ' Buffalo
-        ' 
-        Buffalo.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Buffalo.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Buffalo.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Buffalo.Location = New Point(452, 147)
-        Buffalo.Name = "Buffalo"
-        Buffalo.Size = New Size(205, 33)
-        Buffalo.TabIndex = 33
-        Buffalo.Text = "ConnectToNAS.Buffalo"
-        Buffalo.UseVisualStyleBackColor = False
+        Synology.TabIndex = 1
         ' 
         ' QNAP
         ' 
-        QNAP.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        QNAP.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        QNAP.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        QNAP.Location = New Point(240, 147)
+        QNAP.BrandColor = Color.FromArgb(0, 137, 207)
+        QNAP.Logo = "qnap"
+        QNAP.Text = "QNAP"
         QNAP.Name = "QNAP"
-        QNAP.Size = New Size(206, 33)
-        QNAP.TabIndex = 34
-        QNAP.Text = "ConnectToNAS.QNAP"
-        QNAP.UseVisualStyleBackColor = False
+        QNAP.TabIndex = 2
         ' 
-        ' FRITZNAS
+        ' Buffalo
         ' 
-        FRITZNAS.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        FRITZNAS.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        FRITZNAS.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        FRITZNAS.Location = New Point(226, 186)
-        FRITZNAS.Name = "FRITZNAS"
-        FRITZNAS.Size = New Size(238, 33)
-        FRITZNAS.TabIndex = 35
-        FRITZNAS.Text = "ConnectToNAS.FRITZNAS"
-        FRITZNAS.UseVisualStyleBackColor = False
+        Buffalo.BrandColor = Color.FromArgb(200, 16, 46)
+        Buffalo.Glyph = ChrW(&HEDA2)
+        Buffalo.Text = "Buffalo"
+        Buffalo.Name = "Buffalo"
+        Buffalo.TabIndex = 3
+        ' 
+        ' WesternDigital
+        ' 
+        WesternDigital.BrandColor = Color.FromArgb(0, 81, 149)
+        WesternDigital.Glyph = ChrW(&HEDA2)
+        WesternDigital.Text = "Western Digital"
+        WesternDigital.Name = "WesternDigital"
+        WesternDigital.TabIndex = 4
         ' 
         ' Asustor
         ' 
-        Asustor.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Asustor.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Asustor.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Asustor.Location = New Point(12, 186)
+        Asustor.BrandColor = Color.FromArgb(43, 43, 43)
+        Asustor.Glyph = ChrW(&HEDA2)
+        Asustor.Text = "Asustor"
         Asustor.Name = "Asustor"
-        Asustor.Size = New Size(208, 33)
-        Asustor.TabIndex = 36
-        Asustor.Text = "ConnectToNAS.Asustor"
-        Asustor.UseVisualStyleBackColor = False
+        Asustor.TabIndex = 5
+        ' 
+        ' FRITZNAS
+        ' 
+        FRITZNAS.BrandColor = Color.FromArgb(226, 0, 26)
+        FRITZNAS.Logo = "fritz"
+        FRITZNAS.Text = "FRITZ!NAS"
+        FRITZNAS.Name = "FRITZNAS"
+        FRITZNAS.TabIndex = 6
+        ' 
+        ' Tiles
+        ' 
+        Tiles.AutoSize = True
+        Tiles.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Tiles.ColumnCount = 6
+        Tiles.ColumnStyles.Add(New ColumnStyle())
+        Tiles.ColumnStyles.Add(New ColumnStyle())
+        Tiles.ColumnStyles.Add(New ColumnStyle())
+        Tiles.ColumnStyles.Add(New ColumnStyle())
+        Tiles.ColumnStyles.Add(New ColumnStyle())
+        Tiles.ColumnStyles.Add(New ColumnStyle())
+        Tiles.Controls.Add(Synology, 0, 0)
+        Tiles.Controls.Add(QNAP, 1, 0)
+        Tiles.Controls.Add(Buffalo, 2, 0)
+        Tiles.Controls.Add(WesternDigital, 3, 0)
+        Tiles.Controls.Add(Asustor, 4, 0)
+        Tiles.Controls.Add(FRITZNAS, 5, 0)
+        Tiles.RowCount = 1
+        Tiles.RowStyles.Add(New RowStyle())
+        Tiles.Margin = New Padding(0)
+        Tiles.Name = "Tiles"
+        Tiles.TabIndex = 7
+        ' 
+        ' ManualConnection
+        ' 
+        ManualConnection.Margin = New Padding(0)
+        ManualConnection.Text = "Enter IP address instead"
+        ManualConnection.Name = "ManualConnection"
+        ManualConnection.TabIndex = 8
+        ' 
+        ' Cancel
+        ' 
+        Cancel.Anchor = AnchorStyles.Right
+        Cancel.Text = "Cancel"
+        Cancel.Name = "Cancel"
+        Cancel.TabIndex = 9
+        ' 
+        ' Actions
+        ' 
+        Actions.AutoSize = True
+        Actions.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Actions.ColumnCount = 2
+        Actions.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100F))
+        Actions.ColumnStyles.Add(New ColumnStyle())
+        Actions.Controls.Add(ManualConnection, 0, 0)
+        Actions.Controls.Add(Cancel, 1, 0)
+        Actions.RowCount = 1
+        Actions.RowStyles.Add(New RowStyle())
+        Actions.Dock = DockStyle.Fill
+        Actions.Margin = New Padding(23, 12, 23, 0)
+        Actions.Name = "Actions"
+        Actions.TabIndex = 10
+        ' 
+        ' Root
+        ' 
+        Root.AutoSize = True
+        Root.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Root.ColumnCount = 1
+        Root.ColumnStyles.Add(New ColumnStyle())
+        Root.Controls.Add(Header, 0, 0)
+        Root.Controls.Add(Tiles, 0, 1)
+        Root.Controls.Add(Actions, 0, 2)
+        Root.RowCount = 3
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.Location = New Point(0, 0)
+        Root.Padding = New Padding(5, 18, 5, 26)
+        Root.Name = "Root"
+        Root.TabIndex = 11
         ' 
         ' ConnectToNAS
         ' 
-        AutoScaleDimensions = New SizeF(11F, 22F)
-        AutoScaleMode = AutoScaleMode.Font
-        BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        ClientSize = New Size(943, 270)
-        Controls.Add(Asustor)
-        Controls.Add(FRITZNAS)
-        Controls.Add(QNAP)
-        Controls.Add(Buffalo)
-        Controls.Add(WesternDigital)
-        Controls.Add(Synology)
-        Controls.Add(Cancel)
-        Controls.Add(ManualConnection)
-        Controls.Add(Header)
-        Font = New Font("Microsoft Sans Serif", 9F, FontStyle.Bold)
-        KeyPreview = True
+        AutoScaleDimensions = New SizeF(96F, 96F)
+        AutoScaleMode = AutoScaleMode.Dpi
+        AutoSize = True
+        AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Controls.Add(Root)
         Name = "ConnectToNAS"
-        RightToLeft = RightToLeft.No
-        RightToLeftLayout = True
         Text = "WebConnect.ConnectToNAS"
+        Root.ResumeLayout(False)
+        Root.PerformLayout()
+        Actions.ResumeLayout(False)
+        Actions.PerformLayout()
+        Tiles.ResumeLayout(False)
+        Tiles.PerformLayout()
         ResumeLayout(False)
         PerformLayout()
     End Sub
 
-    Friend WithEvents Cancel As Label
-    Friend WithEvents ManualConnection As Label
-    Friend WithEvents Header As Label
-    Friend WithEvents Synology As Button
-    Friend WithEvents WesternDigital As Button
-    Friend WithEvents Buffalo As Button
-    Friend WithEvents QNAP As Button
-    Friend WithEvents FRITZNAS As Button
-    Friend WithEvents Asustor As Button
+    Friend WithEvents Header As HeadingLabel
+    Friend WithEvents Synology As AppTile
+    Friend WithEvents QNAP As AppTile
+    Friend WithEvents Buffalo As AppTile
+    Friend WithEvents WesternDigital As AppTile
+    Friend WithEvents Asustor As AppTile
+    Friend WithEvents FRITZNAS As AppTile
+    Friend WithEvents Tiles As TableLayoutPanel
+    Friend WithEvents ManualConnection As ActionButton
+    Friend WithEvents Cancel As ActionButton
+    Friend WithEvents Actions As TableLayoutPanel
+    Friend WithEvents Root As TableLayoutPanel
 End Class

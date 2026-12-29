@@ -69,6 +69,7 @@
             QuickConnectID.PlaceholderText = "QuickConnect-ID"
             ConnectWithDSMButton.Text = "Git"
         End If
+        Header.Text = Me.Text
     End Sub
 
 

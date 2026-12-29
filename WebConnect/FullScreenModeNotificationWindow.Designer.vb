@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class FullScreenModeNotificationWindow
-    Inherits System.Windows.Forms.Form
+    Inherits ModernForm
 
     'Das Formular überschreibt den Löschvorgang, um die Komponentenliste zu bereinigen.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,52 +20,98 @@ Partial Class FullScreenModeNotificationWindow
     'Hinweis: Die folgende Prozedur ist für den Windows Form-Designer erforderlich.
     'Das Bearbeiten ist mit dem Windows Form-Designer möglich.  
     'Das Bearbeiten mit dem Code-Editor ist nicht möglich.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         components = New ComponentModel.Container()
-        Header = New Label()
-        FullScreenSource = New Label()
-        CloseMessage = New Button()
-        AutoCloseTimerIndicator = New ProgressBar()
+        Header = New BodyLabel()
+        FullScreenSource = New HeadingLabel()
+        Description = New BodyLabel()
+        CloseMessage = New ActionButton()
+        AutoCloseTimerIndicator = New CountdownBar()
+        Actions = New TableLayoutPanel()
+        Root = New TableLayoutPanel()
         AutoCloseFullscreenNotification = New Timer(components)
         CloseDelayOnIndicatorEnding = New Timer(components)
         BlendoutAnimation = New Timer(components)
-        Description = New Label()
+        Actions.SuspendLayout()
+        Root.SuspendLayout()
         SuspendLayout()
         ' 
         ' Header
         ' 
-        Header.AutoSize = True
-        Header.Location = New Point(12, 9)
+        Header.Text = "Header"
+        Header.Margin = New Padding(0, 0, 0, 2)
+        Header.ForeColor = Theme.OnToastMuted
         Header.Name = "Header"
-        Header.Size = New Size(357, 25)
         Header.TabIndex = 0
-        Header.Text = "FullScreenModeNotificationWindow.Header"
         ' 
         ' FullScreenSource
         ' 
-        FullScreenSource.AutoSize = True
-        FullScreenSource.Location = New Point(12, 43)
+        FullScreenSource.ForeColor = Theme.OnToast
+        FullScreenSource.Font = Theme.StrongFont(12)
+        FullScreenSource.Margin = New Padding(0, 0, 0, 8)
+        FullScreenSource.MaximumSize = New Size(520, 30)
+        FullScreenSource.AutoEllipsis = True
+        FullScreenSource.Text = "Source"
         FullScreenSource.Name = "FullScreenSource"
-        FullScreenSource.Size = New Size(433, 25)
         FullScreenSource.TabIndex = 1
-        FullScreenSource.Text = "FullScreenModeNotificationWindow.FullScreenSource"
+        ' 
+        ' Description
+        ' 
+        Description.Text = "Description"
+        Description.ForeColor = Theme.OnToast
+        Description.Margin = New Padding(0)
+        Description.Name = "Description"
+        Description.TabIndex = 2
         ' 
         ' CloseMessage
         ' 
-        CloseMessage.Location = New Point(525, 139)
+        CloseMessage.Text = "OK"
         CloseMessage.Name = "CloseMessage"
-        CloseMessage.Size = New Size(112, 34)
-        CloseMessage.TabIndex = 2
-        CloseMessage.Text = "FullScreenModeNotificationWindow.CloseMessage"
-        CloseMessage.UseVisualStyleBackColor = True
+        CloseMessage.TabIndex = 3
         ' 
         ' AutoCloseTimerIndicator
         ' 
-        AutoCloseTimerIndicator.Location = New Point(526, 166)
+        AutoCloseTimerIndicator.Margin = New Padding(8, 8, 0, 0)
+        AutoCloseTimerIndicator.Size = New Size(96, 4)
         AutoCloseTimerIndicator.Name = "AutoCloseTimerIndicator"
-        AutoCloseTimerIndicator.Size = New Size(110, 10)
-        AutoCloseTimerIndicator.TabIndex = 3
+        AutoCloseTimerIndicator.TabIndex = 4
+        ' 
+        ' Actions
+        ' 
+        Actions.AutoSize = True
+        Actions.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Actions.ColumnCount = 1
+        Actions.ColumnStyles.Add(New ColumnStyle())
+        Actions.Controls.Add(CloseMessage, 0, 0)
+        Actions.Controls.Add(AutoCloseTimerIndicator, 0, 1)
+        Actions.RowCount = 2
+        Actions.RowStyles.Add(New RowStyle())
+        Actions.RowStyles.Add(New RowStyle())
+        Actions.Anchor = AnchorStyles.Right
+        Actions.Margin = New Padding(0, 10, 0, 0)
+        Actions.Name = "Actions"
+        Actions.TabIndex = 5
+        ' 
+        ' Root
+        ' 
+        Root.AutoSize = True
+        Root.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Root.ColumnCount = 1
+        Root.ColumnStyles.Add(New ColumnStyle())
+        Root.Controls.Add(Header, 0, 0)
+        Root.Controls.Add(FullScreenSource, 0, 1)
+        Root.Controls.Add(Description, 0, 2)
+        Root.Controls.Add(Actions, 0, 3)
+        Root.RowCount = 4
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.Location = New Point(0, 0)
+        Root.Padding = New Padding(24, 18, 24, 16)
+        Root.Name = "Root"
+        Root.TabIndex = 6
         ' 
         ' AutoCloseFullscreenNotification
         ' 
@@ -79,39 +125,34 @@ Partial Class FullScreenModeNotificationWindow
         ' 
         BlendoutAnimation.Interval = 10
         ' 
-        ' Description
-        ' 
-        Description.AutoSize = True
-        Description.Location = New Point(12, 78)
-        Description.Name = "Description"
-        Description.Size = New Size(390, 25)
-        Description.TabIndex = 4
-        Description.Text = "FullScreenModeNotificationWindow.Description"
-        ' 
         ' FullScreenModeNotificationWindow
         ' 
-        AutoScaleDimensions = New SizeF(10F, 25F)
-        AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(649, 188)
-        Controls.Add(CloseMessage)
-        Controls.Add(Description)
-        Controls.Add(AutoCloseTimerIndicator)
-        Controls.Add(FullScreenSource)
-        Controls.Add(Header)
-        FormBorderStyle = FormBorderStyle.None
-        Name = "FullScreenModeNotificationWindow"
+        AutoScaleDimensions = New SizeF(96F, 96F)
+        AutoScaleMode = AutoScaleMode.Dpi
+        BackColor = Theme.Toast
+        ControlBox = False
         StartPosition = FormStartPosition.Manual
+        AutoSize = True
+        AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Controls.Add(Root)
+        Name = "FullScreenModeNotificationWindow"
         Text = "FullScreenModeNotificationWindow"
+        Root.ResumeLayout(False)
+        Root.PerformLayout()
+        Actions.ResumeLayout(False)
+        Actions.PerformLayout()
         ResumeLayout(False)
         PerformLayout()
     End Sub
 
-    Friend WithEvents Header As Label
-    Friend WithEvents FullScreenSource As Label
-    Friend WithEvents CloseMessage As Button
-    Friend WithEvents AutoCloseTimerIndicator As ProgressBar
+    Friend WithEvents Header As BodyLabel
+    Friend WithEvents FullScreenSource As HeadingLabel
+    Friend WithEvents Description As BodyLabel
+    Friend WithEvents CloseMessage As ActionButton
+    Friend WithEvents AutoCloseTimerIndicator As CountdownBar
+    Friend WithEvents Actions As TableLayoutPanel
+    Friend WithEvents Root As TableLayoutPanel
     Friend WithEvents AutoCloseFullscreenNotification As Timer
     Friend WithEvents CloseDelayOnIndicatorEnding As Timer
     Friend WithEvents BlendoutAnimation As Timer
-    Friend WithEvents Description As Label
 End Class

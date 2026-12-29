@@ -40,6 +40,12 @@ Public Class FullScreenModeNotificationWindow
         End If
         Me.Opacity = 100
         Me.KeyPreview = True
+        If Form1.TabControl1.SelectedTab IsNot Nothing Then
+
+            FullScreenSource.Text = Form1.TabControl1.SelectedTab.Text
+        Else
+
+        End If
         ' Immer Monitor vom aktiven Fenster nehmen
         Dim currentScreen As Screen = Screen.FromControl(Form.ActiveForm)
 
@@ -53,12 +59,6 @@ Public Class FullScreenModeNotificationWindow
             bounds.Left + (bounds.Width - Me.Width) \ 2,
             bounds.Top + (bounds.Height - Me.Height) \ 10 ' eher oben Mitte
         )
-        If Form1.TabControl1.SelectedTab IsNot Nothing Then
-
-            FullScreenSource.Text = Form1.TabControl1.SelectedTab.Text
-        Else
-
-        End If
 
 
 

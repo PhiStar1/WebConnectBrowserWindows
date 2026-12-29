@@ -1,5 +1,6 @@
-﻿Partial Class SoftwareUpdateTool
-    Inherits System.Windows.Forms.Form
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+Partial Class SoftwareUpdateTool
+    Inherits ModernForm
 
     'Das Formular überschreibt den Löschvorgang, um die Komponentenliste zu bereinigen.
     <System.Diagnostics.DebuggerNonUserCode()>
@@ -21,90 +22,104 @@
     'Das Bearbeiten mit dem Code-Editor ist nicht möglich.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Label1 = New Label()
-        Label2 = New Label()
-        DownloadButton = New Label()
-        Label4 = New Label()
-        RichTextBox1 = New RichTextBox()
+        Label1 = New HeadingLabel()
+        Label4 = New BodyLabel()
+        RichTextBox1 = New InfoText()
+        DownloadButton = New ActionButton()
+        Label2 = New ActionButton()
+        Actions = New FlowLayoutPanel()
+        Root = New TableLayoutPanel()
+        Actions.SuspendLayout()
+        Root.SuspendLayout()
         SuspendLayout()
         ' 
         ' Label1
         ' 
-        Label1.AutoSize = True
-        Label1.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Label1.Font = New Font("Microsoft Sans Serif", 24.0F, FontStyle.Bold)
-        Label1.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Label1.Location = New Point(12, 9)
+        Label1.Text = "Es wird nach Software-Updates für dein WebConnect gesucht"
         Label1.Name = "Label1"
-        Label1.Size = New Size(741, 110)
         Label1.TabIndex = 0
-        Label1.Text = "Es wird nach Software-Updates " & vbCrLf & "  für dein WebConnect gesucht"
-        ' 
-        ' Label2
-        ' 
-        Label2.AutoSize = True
-        Label2.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Label2.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Label2.Location = New Point(1040, 406)
-        Label2.Name = "Label2"
-        Label2.Size = New Size(86, 25)
-        Label2.TabIndex = 1
-        Label2.Text = "Schließen"
-        ' 
-        ' DownloadButton
-        ' 
-        DownloadButton.AutoSize = True
-        DownloadButton.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        DownloadButton.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        DownloadButton.Location = New Point(910, 406)
-        DownloadButton.Name = "DownloadButton"
-        DownloadButton.Size = New Size(124, 25)
-        DownloadButton.TabIndex = 2
-        DownloadButton.Text = "Herunterladen"
         ' 
         ' Label4
         ' 
-        Label4.AutoSize = True
-        Label4.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Label4.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Label4.Location = New Point(12, 168)
+        Label4.Text = ""
         Label4.Name = "Label4"
-        Label4.Size = New Size(101, 25)
-        Label4.TabIndex = 3
-        Label4.Text = "Warte kurz!"
+        Label4.TabIndex = 1
         ' 
         ' RichTextBox1
         ' 
-        RichTextBox1.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        RichTextBox1.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        RichTextBox1.Location = New Point(12, 165)
+        RichTextBox1.BackColor = Theme.Surface
+        RichTextBox1.Size = New Size(600, 260)
         RichTextBox1.Name = "RichTextBox1"
-        RichTextBox1.ReadOnly = True
-        RichTextBox1.Size = New Size(1115, 211)
-        RichTextBox1.TabIndex = 4
-        RichTextBox1.Text = ""
+        RichTextBox1.TabIndex = 2
+        ' 
+        ' DownloadButton
+        ' 
+        DownloadButton.Primary = True
+        DownloadButton.Text = "Herunterladen"
+        DownloadButton.Name = "DownloadButton"
+        DownloadButton.TabIndex = 3
+        ' 
+        ' Label2
+        ' 
+        Label2.Text = "Schließen"
+        Label2.Name = "Label2"
+        Label2.TabIndex = 4
+        ' 
+        ' Actions
+        ' 
+        Actions.AutoSize = True
+        Actions.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Actions.Controls.Add(DownloadButton)
+        Actions.Controls.Add(Label2)
+        Actions.Anchor = AnchorStyles.Right
+        Actions.FlowDirection = FlowDirection.RightToLeft
+        Actions.Margin = New Padding(0, 18, 0, 0)
+        Actions.WrapContents = False
+        Actions.Name = "Actions"
+        Actions.TabIndex = 5
+        ' 
+        ' Root
+        ' 
+        Root.AutoSize = True
+        Root.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Root.ColumnCount = 1
+        Root.ColumnStyles.Add(New ColumnStyle())
+        Root.Controls.Add(Label1, 0, 0)
+        Root.Controls.Add(Label4, 0, 1)
+        Root.Controls.Add(RichTextBox1, 0, 2)
+        Root.Controls.Add(Actions, 0, 3)
+        Root.RowCount = 4
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.Location = New Point(0, 0)
+        Root.Padding = New Padding(28, 18, 28, 26)
+        Root.Name = "Root"
+        Root.TabIndex = 6
         ' 
         ' SoftwareUpdateTool
         ' 
-        AutoScaleDimensions = New SizeF(10.0F, 25.0F)
-        AutoScaleMode = AutoScaleMode.Font
-        BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        ClientSize = New Size(1139, 440)
-        Controls.Add(RichTextBox1)
-        Controls.Add(Label4)
-        Controls.Add(DownloadButton)
-        Controls.Add(Label2)
-        Controls.Add(Label1)
-        ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
+        AutoScaleDimensions = New SizeF(96F, 96F)
+        AutoScaleMode = AutoScaleMode.Dpi
+        AutoSize = True
+        AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Controls.Add(Root)
         Name = "SoftwareUpdateTool"
         Text = "Software-Update"
+        Root.ResumeLayout(False)
+        Root.PerformLayout()
+        Actions.ResumeLayout(False)
+        Actions.PerformLayout()
         ResumeLayout(False)
         PerformLayout()
     End Sub
 
-    Friend WithEvents Label1 As Label
-    Friend WithEvents Label2 As Label
-    Friend WithEvents DownloadButton As Label
-    Friend WithEvents Label4 As Label
-    Friend WithEvents RichTextBox1 As RichTextBox
+    Friend WithEvents Label1 As HeadingLabel
+    Friend WithEvents Label4 As BodyLabel
+    Friend WithEvents RichTextBox1 As InfoText
+    Friend WithEvents DownloadButton As ActionButton
+    Friend WithEvents Label2 As ActionButton
+    Friend WithEvents Actions As FlowLayoutPanel
+    Friend WithEvents Root As TableLayoutPanel
 End Class

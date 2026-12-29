@@ -1,6 +1,6 @@
-﻿
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class Crashed
-    Inherits System.Windows.Forms.Form
+    Inherits ModernForm
 
     'Das Formular überschreibt den Löschvorgang, um die Komponentenliste zu bereinigen.
     <System.Diagnostics.DebuggerNonUserCode()>
@@ -22,92 +22,69 @@ Partial Class Crashed
     'Das Bearbeiten mit dem Code-Editor ist nicht möglich.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Description = New Label()
-        PictureBox1 = New PictureBox()
-        Label1 = New Label()
-        Header = New Label()
-        Stopcode = New Label()
-        CType(PictureBox1, ComponentModel.ISupportInitialize).BeginInit()
+        Header = New HeadingLabel()
+        Description = New BodyLabel()
+        Stopcode = New BodyLabel()
+        Root = New TableLayoutPanel()
+        Root.SuspendLayout()
         SuspendLayout()
-        ' 
-        ' Description
-        ' 
-        Description.AutoSize = True
-        Description.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Description.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Description.Location = New Point(217, 87)
-        Description.Name = "Description"
-        Description.Size = New Size(170, 25)
-        Description.TabIndex = 8
-        Description.Text = "Crashed.Description"
-        ' 
-        ' PictureBox1
-        ' 
-        PictureBox1.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        PictureBox1.Location = New Point(12, 12)
-        PictureBox1.Name = "PictureBox1"
-        PictureBox1.Size = New Size(182, 172)
-        PictureBox1.TabIndex = 7
-        PictureBox1.TabStop = False
-        ' 
-        ' Label1
-        ' 
-        Label1.AutoSize = True
-        Label1.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Label1.Font = New Font("Microsoft Sans Serif", 9.0F, FontStyle.Bold, GraphicsUnit.Point)
-        Label1.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Label1.Location = New Point(228, 9)
-        Label1.Margin = New Padding(1, 0, 1, 0)
-        Label1.Name = "Label1"
-        Label1.Size = New Size(0, 22)
-        Label1.TabIndex = 6
         ' 
         ' Header
         ' 
-        Header.AutoSize = True
-        Header.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Header.Font = New Font("Segoe UI", 15.0F, FontStyle.Regular, GraphicsUnit.Point)
-        Header.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Header.Location = New Point(228, 9)
-        Header.Name = "Header"
-        Header.Size = New Size(229, 41)
-        Header.TabIndex = 9
         Header.Text = "Crashed.Header"
+        Header.Name = "Header"
+        Header.TabIndex = 0
+        ' 
+        ' Description
+        ' 
+        Description.Text = "Crashed.Description"
+        Description.MaximumSize = New Size(680, 0)
+        Description.Name = "Description"
+        Description.TabIndex = 1
         ' 
         ' Stopcode
         ' 
-        Stopcode.AutoSize = True
-        Stopcode.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Stopcode.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Stopcode.Location = New Point(217, 140)
-        Stopcode.Name = "Stopcode"
-        Stopcode.Size = New Size(156, 25)
-        Stopcode.TabIndex = 10
         Stopcode.Text = "Crashed.Stopcode"
+        Stopcode.Font = Theme.StrongFont(10)
+        Stopcode.Margin = New Padding(0, 4, 0, 0)
+        Stopcode.Name = "Stopcode"
+        Stopcode.TabIndex = 2
+        ' 
+        ' Root
+        ' 
+        Root.AutoSize = True
+        Root.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Root.ColumnCount = 1
+        Root.ColumnStyles.Add(New ColumnStyle())
+        Root.Controls.Add(Header, 0, 0)
+        Root.Controls.Add(Description, 0, 1)
+        Root.Controls.Add(Stopcode, 0, 2)
+        Root.RowCount = 3
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.Location = New Point(0, 0)
+        Root.Padding = New Padding(28, 18, 28, 26)
+        Root.Name = "Root"
+        Root.TabIndex = 3
         ' 
         ' Crashed
         ' 
-        AutoScaleDimensions = New SizeF(10.0F, 25.0F)
-        AutoScaleMode = AutoScaleMode.Font
-        BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        ClientSize = New Size(1582, 415)
-        Controls.Add(Stopcode)
-        Controls.Add(Header)
-        Controls.Add(Description)
-        Controls.Add(PictureBox1)
-        Controls.Add(Label1)
-        ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
+        AutoScaleDimensions = New SizeF(96F, 96F)
+        AutoScaleMode = AutoScaleMode.Dpi
+        AutoSize = True
+        AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Controls.Add(Root)
         Name = "Crashed"
         Text = "WebConnect.Crashed"
-        CType(PictureBox1, ComponentModel.ISupportInitialize).EndInit()
+        Root.ResumeLayout(False)
+        Root.PerformLayout()
         ResumeLayout(False)
         PerformLayout()
     End Sub
 
-    Friend WithEvents Description As Label
-    Friend WithEvents PictureBox1 As PictureBox
-    Friend WithEvents Label1 As Label
-    Friend WithEvents Header As Label
-    Friend WithEvents Stopcode As Label
-
+    Friend WithEvents Header As HeadingLabel
+    Friend WithEvents Description As BodyLabel
+    Friend WithEvents Stopcode As BodyLabel
+    Friend WithEvents Root As TableLayoutPanel
 End Class

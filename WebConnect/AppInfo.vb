@@ -145,6 +145,7 @@ Partial Class AppInfo
 Lizenz: Open-Source MIT
 App: WebConnect
 Programmierer: PhilConnected (Phileas Melchert)
+Design/UI: pinguDevelopment
 Softwareversion: " & Form1.MainVersion & "
 
 Komponentenversionen:
@@ -202,6 +203,7 @@ Version des Bootloaders: " & Form1.BootloaderVersion
 License: Open source MIT
 App: WebConnect
 Developer: PhilConnected (Phileas Melchert)
+Design/UI: pinguDevelopment
 Software version: " & Form1.MainVersion & "
 
 Component versions:
@@ -261,6 +263,7 @@ Bootloader version: " & Form1.BootloaderVersion &
 Licence : Open source MIT
 Application : WebConnect
 Développeur : PhilConnected (Phileas Melchert)
+Design/UI : pinguDevelopment
 Version du logiciel : " & Form1.MainVersion & "
 
 Versions des composants :
@@ -318,6 +321,7 @@ Version du chargeur de démarrage : " & Form1.BootloaderVersion
 Licencia: Código abierto MIT
 Aplicación: WebConnect
 Desarrollador: PhilConnected (Phileas Melchert)
+Diseño/UI: pinguDevelopment
 Versión del software: " & Form1.MainVersion & "
 
 Versiones de los componentes:
@@ -372,6 +376,7 @@ Versión del cargador de arranque: " & Form1.BootloaderVersion
 Licenza: Open source MIT
 App: WebConnect
 Sviluppatore: PhilConnected (Phileas Melchert)
+Design/UI: pinguDevelopment
 Versione software: " & Form1.MainVersion & "
 
 Versioni componenti:
@@ -426,6 +431,7 @@ Versione del bootloader: " & Form1.BootloaderVersion
 Lisans: Açık kaynak MIT
 Uygulama: WebConnect
 Geliştirici: PhilConnected (Phileas Melchert)
+Tasarım/UI: pinguDevelopment
 Yazılım sürümü: " & Form1.MainVersion & "
 
 Bileşen sürümleri:
