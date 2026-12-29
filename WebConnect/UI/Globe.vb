@@ -15,7 +15,8 @@ Public Module Globe
         Dim side = Math.Min(bounds.Width, bounds.Height)
         If side < 1 Then Return
         Dim ball As New RectangleF(bounds.X + (bounds.Width - side) / 2.0F, bounds.Y + (bounds.Height - side) / 2.0F, side, side)
-        Dim area = Rectangle.Ceiling(RectangleF.Intersect(ball, visible))
+        Dim part = RectangleF.Intersect(ball, visible)
+        Dim area = Rectangle.FromLTRB(CInt(Math.Floor(part.Left)), CInt(Math.Floor(part.Top)), CInt(Math.Ceiling(part.Right)), CInt(Math.Ceiling(part.Bottom)))
         If area.Width < 1 OrElse area.Height < 1 Then Return
         Dim state = g.Save()
         g.SetClip(area, CombineMode.Intersect)
@@ -32,6 +33,13 @@ Public Module Globe
                 g.FillEllipse(fill, ball)
             End Using
         End Using
+        'Auf hellem Grund verliefe sich die weiße Brandung am Rand, eine feine Linie schließt den Kreis
+        If side >= 90 Then
+            Dim width = Math.Max(1.0F, side * 0.006F)
+            Using rim As New Pen(Color.FromArgb(60, Theme.GlobeSeaDeep), width)
+                g.DrawEllipse(rim, RectangleF.Inflate(ball, -width / 2, -width / 2))
+            End Using
+        End If
         g.Restore(state)
     End Sub
 
@@ -87,7 +95,7 @@ Public Class GlobeView
         AccessibleRole = AccessibleRole.Graphic
     End Sub
 
-    'Fortschritt von 0 bis 100. Der Globus dreht sich dabei einmal um sich selbst.
+    'Fortschritt von 0 bis 100. Nach jedem Viertel dreht sich der Globus weiter, bis das W wieder mittig steht.
     <DefaultValue(0)>
     Public Property Value As Integer
         Get
@@ -96,7 +104,7 @@ Public Class GlobeView
         Set(newValue As Integer)
             newValue = Math.Max(0, Math.Min(100, newValue))
             If newValue = _value Then Return
-            Dim target = newValue * 3.6F
+            Dim target = (newValue \ 25) * 90.0F
             _value = newValue
             If IsHandleCreated AndAlso Visible AndAlso Theme.AnimationsEnabled Then
                 While _rotation < target

@@ -1509,46 +1509,7 @@ BREAKING NEWS!!!
                 End If
             Next
         End If
-        If e.Button = MouseButtons.Left Then
-            'Tab bewegen
-            For i As Integer = 0 To TabControl1.TabCount - 1
-                If TabControl1.GetTabRect(i).Contains(e.Location) Then
-                    TabdragdropIndex = i
-                    Exit For
-                End If
-            Next
-            'Das Verschieben beginnt erst in TabControl1_MouseMove, damit ein einfacher Klick nur auswählt
-            draggingTab = TabdragdropIndex >= 0
-            dragStart = e.Location
-        End If
     End Sub
-    Private Sub TabControl1_DragOver(sender As Object, e As DragEventArgs) Handles TabControl1.DragOver
-        'Dieser Sub ist für Drag&Drop Effects zuständig
-        e.Effect = DragDropEffects.Move
-    End Sub
-    Private Sub TabControl1_DragDrop(sender As Object, e As DragEventArgs) Handles TabControl1.DragDrop
-        'Dieser Sub ist dafür zuständig, die Tabs zu verschieben
-        Dim targetIndex As Integer = -1
-        For i As Integer = 0 To TabControl1.TabCount - 1
-            If TabControl1.GetTabRect(i).Contains(TabControl1.PointToClient(New Point(e.X, e.Y))) Then
-                targetIndex = i
-                Exit For
-            End If
-        Next
-        If targetIndex >= 0 AndAlso TabdragdropIndex >= 0 AndAlso TabdragdropIndex <> targetIndex Then
-            Dim tab As TabPage = TabControl1.TabPages(TabdragdropIndex)
-            TabControl1.TabPages.RemoveAt(TabdragdropIndex)
-            TabControl1.TabPages.Insert(targetIndex, tab)
-            TabControl1.SelectedIndex = targetIndex
-        End If
-    End Sub
-
-
-
-
-
-
-
 
     Private Sub TextBox1_Click(sender As Object, e As EventArgs) Handles TextBox1.Click
 
@@ -1728,27 +1689,6 @@ BREAKING NEWS!!!
         Dim WebConnectUserSettingsDisplaySettingsDefaultSearchEnginePath As String = "HKEY_CURRENT_USER\Software\WebConnect\User\Settings\DisplaySettings"
         Dim WebConnectUserSettingsDisplaySettingsDefaultSearchEngineValueName As String = "DefaultSearchEngine"
 
-        Debug.WriteLine("Dim newWebView As New WebView2()")
-        Dim newWebView As New WebView2()
-
-        Debug.WriteLine("Dim newTabPage As New TabPage()")
-        Dim newTabPage As New TabPage()
-
-        newTabPage.Text = "Tab"
-
-
-        Debug.WriteLine("newWebView.Dock = DockStyle.Fill")
-        newWebView.Dock = DockStyle.Fill
-
-        Debug.WriteLine("newTabPage.Controls.Add(newWebView)")
-        newTabPage.Controls.Add(newWebView)
-
-        Debug.WriteLine("TabControl1.TabPages.Add(newTabPage)")
-        'TabControl1.TabPages.Add(newTabPage)
-
-        Debug.WriteLine("TabControl1.SelectedTab = newTabPage")
-        TabControl1.SelectedTab = newTabPage
-
         Try
             Dim WebConnectUserSettingsDisplaySettingsDefaultSearchEngineCurrentValue As Object = Registry.GetValue(WebConnectUserSettingsDisplaySettingsDefaultSearchEnginePath, WebConnectUserSettingsDisplaySettingsDefaultSearchEngineValueName, Nothing)
 
@@ -1887,6 +1827,9 @@ BREAKING NEWS!!!
         newTabPage.BackColor = Theme.Surface
         newWebView.DefaultBackgroundColor = Theme.Surface
         newTabPage.Controls.Add(newWebView)
+        'Gleich an den richtigen Platz und erst mit der Auswahl sichtbar, sonst blitzt die Seite kurz oben links auf
+        newTabPage.Bounds = TabControl1.DisplayRectangle
+        newTabPage.Visible = False
         TabControl1.TabPages.Add(newTabPage)
         TabControl1.SelectedTab = newTabPage
         InitializeWebView(newWebView, url)
@@ -2530,38 +2473,11 @@ BREAKING NEWS!!!
         MoveTabRight()
     End Sub
     Public Sub MoveTabLeft()
-        Dim currentTab As Integer = TabControl1.SelectedIndex
-        If currentTab > 0 Then
-            ' Hole den Tab, der verschoben werden soll
-            Dim selectedTab As TabPage = TabControl1.TabPages(currentTab)
-
-            ' Entferne den Tab aus der aktuellen Position
-            TabControl1.TabPages.RemoveAt(currentTab)
-
-            ' Füge den Tab an der neuen Position ein (eine Position nach links)
-            TabControl1.TabPages.Insert(currentTab - 1, selectedTab)
-
-            ' Setze den Fokus auf den vorherigen Tab
-            TabControl1.SelectedIndex = currentTab - 1
-        End If
+        TabControl1.MoveTab(TabControl1.SelectedIndex, TabControl1.SelectedIndex - 1)
     End Sub
 
     Public Sub MoveTabRight()
-        Dim currentTab As Integer = TabControl1.SelectedIndex
-        If currentTab < TabControl1.TabCount - 1 Then
-            ' Hole den Tab, der verschoben werden soll
-            Dim selectedTab As TabPage = TabControl1.TabPages(currentTab)
-
-            ' Entferne den Tab aus der aktuellen Position
-            TabControl1.TabPages.RemoveAt(currentTab)
-
-            ' Füge den Tab an der neuen Position ein (eine Position nach rechts)
-            TabControl1.TabPages.Insert(currentTab + 1, selectedTab)
-
-            ' Setze den Fokus auf den nächsten Tab
-            TabControl1.SelectedIndex = currentTab + 1
-
-        End If
+        TabControl1.MoveTab(TabControl1.SelectedIndex, TabControl1.SelectedIndex + 1)
     End Sub
     Private Sub NeuerTabToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles NewTabContextMenuToolStripMenuItem.Click
         newTab()
@@ -2574,7 +2490,6 @@ BREAKING NEWS!!!
     Private Sub RechtsToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles RightContextMenuToolStripMenuItem1.Click
         MoveTabRight()
     End Sub
-    Dim TabdragdropIndex As Integer = -1
 
 
 
@@ -2621,16 +2536,6 @@ BREAKING NEWS!!!
 
     End Sub
     'fick dich visual studio warum kann ich kein enter drücken um eine neue Zeile zu machen du hurensohn und zeichen löschen kann ich auch nicht mit backspace was ist das für ein scheiß editor 
-
-    Private draggingTab As Boolean = False
-    Private dragStart As Point
-    Private Sub TabControl1_MouseMove(sender As Object, e As MouseEventArgs) Handles TabControl1.MouseMove
-        If e.Button <> MouseButtons.Left Then draggingTab = False
-        If draggingTab AndAlso Math.Abs(e.X - dragStart.X) > SystemInformation.DragSize.Width * 2 Then
-            draggingTab = False
-            TabControl1.DoDragDrop(TabControl1.TabPages(TabdragdropIndex), DragDropEffects.Move)
-        End If
-    End Sub
 
     ' Umschalten zwischen Vollbild und Fenstermodus
     Public webViewVersion As String = ""

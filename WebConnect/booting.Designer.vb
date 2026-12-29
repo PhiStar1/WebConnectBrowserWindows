@@ -33,7 +33,7 @@ Partial Class booting
         Label2.BackColor = Theme.Chrome
         Label2.Font = Theme.HeadingFont(26)
         Label2.ForeColor = Theme.Ink
-        Label2.Location = New Point(0, 34)
+        Label2.Location = New Point(0, 208)
         Label2.Size = New Size(440, 52)
         Label2.Text = "WebConnect"
         Label2.TextAlign = ContentAlignment.MiddleCenter
@@ -46,7 +46,7 @@ Partial Class booting
         Label1.BackColor = Theme.Chrome
         Label1.Font = Theme.UiFont(10)
         Label1.ForeColor = Theme.Muted
-        Label1.Location = New Point(0, 86)
+        Label1.Location = New Point(0, 260)
         Label1.Size = New Size(440, 24)
         Label1.Text = ""
         Label1.TextAlign = ContentAlignment.MiddleCenter
@@ -56,9 +56,8 @@ Partial Class booting
         ' 
         ' bootprogress
         ' 
-        bootprogress.Horizon = 0.86F
-        bootprogress.Location = New Point(0, 136)
-        bootprogress.Size = New Size(440, 164)
+        bootprogress.Location = New Point(140, 36)
+        bootprogress.Size = New Size(160, 160)
         bootprogress.UseWaitCursor = True
         bootprogress.Name = "bootprogress"
         bootprogress.TabIndex = 2
@@ -68,7 +67,7 @@ Partial Class booting
         AutoScaleDimensions = New SizeF(96F, 96F)
         AutoScaleMode = AutoScaleMode.Dpi
         BackColor = Theme.Chrome
-        ClientSize = New Size(440, 300)
+        ClientSize = New Size(440, 324)
         Controls.Add(bootprogress)
         Controls.Add(Label2)
         Controls.Add(Label1)

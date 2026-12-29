@@ -273,7 +273,7 @@ Public Module Theme
 
     Public Sub DrawGlyph(g As Graphics, glyph As String, font As Font, bounds As Rectangle, color As Color)
         TextRenderer.DrawText(g, glyph, font, bounds, color,
-            TextFormatFlags.HorizontalCenter Or TextFormatFlags.VerticalCenter Or TextFormatFlags.NoPadding Or TextFormatFlags.NoPrefix)
+            TextFormatFlags.HorizontalCenter Or TextFormatFlags.VerticalCenter Or TextFormatFlags.NoPadding Or TextFormatFlags.NoPrefix Or TextFormatFlags.PreserveGraphicsClipping)
     End Sub
 
     'Vierzackiger Stern für MagicAI Link, mit Verlauf von Meer zu Land
