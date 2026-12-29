@@ -1,5 +1,6 @@
-﻿Partial Class EnterIPAdress
-    Inherits System.Windows.Forms.Form
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+Partial Class EnterIPAdress
+    Inherits ModernForm
 
     'Das Formular überschreibt den Löschvorgang, um die Komponentenliste zu bereinigen.
     <System.Diagnostics.DebuggerNonUserCode()>
@@ -21,118 +22,130 @@
     'Das Bearbeiten mit dem Code-Editor ist nicht möglich.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Header = New Label()
+        Header = New HeadingLabel()
+        IPAdressLabel = New BodyLabel()
         IPAdress = New TextBox()
-        IPAdressLabel = New Label()
-        ConnectWithHttps = New CheckBox()
-        Connect = New Button()
-        Cancel = New Button()
+        IPAdressBox = New FieldBox()
+        ConnectWithHttps = New ToggleSwitch()
+        Connect = New ActionButton()
+        Cancel = New ActionButton()
+        Actions = New FlowLayoutPanel()
+        Root = New TableLayoutPanel()
+        IPAdressBox.SuspendLayout()
+        Actions.SuspendLayout()
+        Root.SuspendLayout()
         SuspendLayout()
         ' 
         ' Header
         ' 
-        Header.AutoSize = True
-        Header.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Header.Font = New Font("Microsoft Sans Serif", 20.0F, FontStyle.Bold, GraphicsUnit.Point)
-        Header.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Header.Location = New Point(9, 7)
-        Header.Margin = New Padding(1, 0, 1, 0)
-        Header.Name = "Header"
-        Header.Size = New Size(437, 46)
-        Header.TabIndex = 0
         Header.Text = "EnterIPAdress.Header"
-        ' 
-        ' IPAdress
-        ' 
-        IPAdress.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        IPAdress.Font = New Font("Microsoft Sans Serif", 8.0F, FontStyle.Bold, GraphicsUnit.Point)
-        IPAdress.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        IPAdress.Location = New Point(256, 145)
-        IPAdress.Margin = New Padding(1, 2, 1, 2)
-        IPAdress.Name = "IPAdress"
-        IPAdress.Size = New Size(244, 26)
-        IPAdress.TabIndex = 1
+        Header.Name = "Header"
+        Header.TabIndex = 0
         ' 
         ' IPAdressLabel
         ' 
-        IPAdressLabel.AutoSize = True
-        IPAdressLabel.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        IPAdressLabel.Font = New Font("Microsoft Sans Serif", 8.0F, FontStyle.Bold, GraphicsUnit.Point)
-        IPAdressLabel.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        IPAdressLabel.Location = New Point(6, 148)
-        IPAdressLabel.Margin = New Padding(1, 0, 1, 0)
+        IPAdressLabel.Text = "IP"
+        IPAdressLabel.Margin = New Padding(0, 0, 0, 6)
         IPAdressLabel.Name = "IPAdressLabel"
-        IPAdressLabel.Size = New Size(248, 20)
-        IPAdressLabel.TabIndex = 2
-        IPAdressLabel.Text = "EnterIPAdress.IPAdressLabel"
+        IPAdressLabel.TabIndex = 1
+        ' 
+        ' IPAdress
+        ' 
+        IPAdress.Font = Theme.UiFont(10.5F)
+        IPAdress.Name = "IPAdress"
+        IPAdress.TabIndex = 2
+        ' 
+        ' IPAdressBox
+        ' 
+        IPAdressBox.Controls.Add(IPAdress)
+        IPAdressBox.Size = New Size(420, 40)
+        IPAdressBox.Anchor = AnchorStyles.Left Or AnchorStyles.Right
+        IPAdressBox.Margin = New Padding(0)
+        IPAdressBox.Name = "IPAdressBox"
+        IPAdressBox.TabIndex = 3
         ' 
         ' ConnectWithHttps
         ' 
-        ConnectWithHttps.AutoSize = True
-        ConnectWithHttps.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        ConnectWithHttps.Font = New Font("Microsoft Sans Serif", 8.0F, FontStyle.Bold, GraphicsUnit.Point)
-        ConnectWithHttps.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        ConnectWithHttps.Location = New Point(502, 147)
-        ConnectWithHttps.Margin = New Padding(1, 2, 1, 2)
+        ConnectWithHttps.Anchor = AnchorStyles.Left Or AnchorStyles.Right
+        ConnectWithHttps.Margin = New Padding(0, 14, 0, 0)
+        ConnectWithHttps.Text = "https://"
         ConnectWithHttps.Name = "ConnectWithHttps"
-        ConnectWithHttps.Size = New Size(304, 24)
-        ConnectWithHttps.TabIndex = 3
-        ConnectWithHttps.Text = "EnterIPAdress.ConnectWithHttps"
-        ConnectWithHttps.UseVisualStyleBackColor = False
+        ConnectWithHttps.TabIndex = 4
         ' 
         ' Connect
         ' 
-        Connect.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Connect.Font = New Font("Microsoft Sans Serif", 8.0F, FontStyle.Bold, GraphicsUnit.Point)
-        Connect.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Connect.Location = New Point(-1, 215)
-        Connect.Margin = New Padding(1, 2, 1, 2)
+        Connect.Primary = True
+        Connect.Text = "Connect"
         Connect.Name = "Connect"
-        Connect.Size = New Size(434, 48)
-        Connect.TabIndex = 4
-        Connect.Text = "EnterIPAdress.Connect"
-        Connect.TextAlign = ContentAlignment.MiddleLeft
-        Connect.UseVisualStyleBackColor = False
+        Connect.TabIndex = 5
         ' 
         ' Cancel
         ' 
-        Cancel.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Cancel.Font = New Font("Microsoft Sans Serif", 8.0F, FontStyle.Bold, GraphicsUnit.Point)
-        Cancel.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Cancel.Location = New Point(428, 215)
-        Cancel.Margin = New Padding(1, 2, 1, 2)
+        Cancel.Text = "Cancel"
         Cancel.Name = "Cancel"
-        Cancel.Size = New Size(378, 48)
-        Cancel.TabIndex = 5
-        Cancel.Text = "EnterIPAdress.Cancel"
-        Cancel.TextAlign = ContentAlignment.MiddleRight
-        Cancel.UseVisualStyleBackColor = False
+        Cancel.TabIndex = 6
+        ' 
+        ' Actions
+        ' 
+        Actions.AutoSize = True
+        Actions.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Actions.Controls.Add(Connect)
+        Actions.Controls.Add(Cancel)
+        Actions.Anchor = AnchorStyles.Right
+        Actions.FlowDirection = FlowDirection.RightToLeft
+        Actions.Margin = New Padding(0, 18, 0, 0)
+        Actions.WrapContents = False
+        Actions.Name = "Actions"
+        Actions.TabIndex = 7
+        ' 
+        ' Root
+        ' 
+        Root.AutoSize = True
+        Root.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Root.ColumnCount = 1
+        Root.ColumnStyles.Add(New ColumnStyle())
+        Root.Controls.Add(Header, 0, 0)
+        Root.Controls.Add(IPAdressLabel, 0, 1)
+        Root.Controls.Add(IPAdressBox, 0, 2)
+        Root.Controls.Add(ConnectWithHttps, 0, 3)
+        Root.Controls.Add(Actions, 0, 4)
+        Root.RowCount = 5
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.Location = New Point(0, 0)
+        Root.Padding = New Padding(28, 18, 28, 26)
+        Root.Name = "Root"
+        Root.TabIndex = 8
         ' 
         ' EnterIPAdress
         ' 
-        AutoScaleDimensions = New SizeF(10.0F, 25.0F)
-        AutoScaleMode = AutoScaleMode.Font
-        BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        ClientSize = New Size(805, 258)
-        Controls.Add(Cancel)
-        Controls.Add(Connect)
-        Controls.Add(ConnectWithHttps)
-        Controls.Add(IPAdressLabel)
-        Controls.Add(IPAdress)
-        Controls.Add(Header)
-        ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        KeyPreview = True
-        Margin = New Padding(1, 2, 1, 2)
+        AutoScaleDimensions = New SizeF(96F, 96F)
+        AutoScaleMode = AutoScaleMode.Dpi
+        AutoSize = True
+        AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Controls.Add(Root)
         Name = "EnterIPAdress"
         Text = "WebConnect.EnterIPAdress"
+        Root.ResumeLayout(False)
+        Root.PerformLayout()
+        Actions.ResumeLayout(False)
+        Actions.PerformLayout()
+        IPAdressBox.ResumeLayout(False)
+        IPAdressBox.PerformLayout()
         ResumeLayout(False)
         PerformLayout()
     End Sub
 
-    Friend WithEvents Header As Label
+    Friend WithEvents Header As HeadingLabel
+    Friend WithEvents IPAdressLabel As BodyLabel
     Friend WithEvents IPAdress As TextBox
-    Friend WithEvents IPAdressLabel As Label
-    Friend WithEvents ConnectWithHttps As CheckBox
-    Friend WithEvents Connect As Button
-    Friend WithEvents Cancel As Button
+    Friend WithEvents IPAdressBox As FieldBox
+    Friend WithEvents ConnectWithHttps As ToggleSwitch
+    Friend WithEvents Connect As ActionButton
+    Friend WithEvents Cancel As ActionButton
+    Friend WithEvents Actions As FlowLayoutPanel
+    Friend WithEvents Root As TableLayoutPanel
 End Class

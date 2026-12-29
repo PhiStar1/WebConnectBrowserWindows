@@ -64,10 +64,10 @@ Public Class Form1
                     TextBox1.SelectAll()
 
                 Case 2 ' Alt + F
-                    ' Fokus auf WebConnectToolStripMenuItem setzen
+                    ' Hauptmenü öffnen
                     Debug.WriteLine("           Case 2: Alt + F")
-                    Debug.WriteLine("               WebConnectToolStripMenuItem.Select()")
-                    WebConnectToolStripMenuItem.Select()
+                    Debug.WriteLine("               ShowMainMenu()")
+                    ShowMainMenu()
 
                 Case 3 ' CTRL + N oder CTRL + T
                     ' Neuen Tab öffnen
@@ -447,6 +447,7 @@ Public Class Form1
     'Dieser Sub wird ausgeführt, wenn das Fenster den Fokus verliert.
     'Dieser Sub wird verwendet, um die Hotkeys zu deaktivieren.
     Private Sub Form1_Deactivate(sender As Object, e As EventArgs) Handles Me.Deactivate
+        TabControl1.WindowActive = False
         ' Alle Hotkeys deaktivieren
         Debug.WriteLine("Start of sub: Form1_Deactivate(sender As Object, e As EventArgs) Handles Me.Deactivate")
         Debug.WriteLine("    UnregisterHotKey(Me.Handle, 1)")
@@ -472,6 +473,7 @@ Public Class Form1
     'Dieser Sub wird ausgeführt, wenn das Fenster den Fokus erhält.
     'Dieser Sub wird verwendet, um die Hotkeys zu aktivieren.
     Private Sub Form1_Activate(sender As Object, e As EventArgs) Handles Me.Activated
+        TabControl1.WindowActive = True
         ' Alle Hotkeys aktivieren
         Debug.WriteLine("Start of sub:Form1_Activate(sender As Object, e As EventArgs) Handles Me.Activated")
         Debug.WriteLine("        RegisterHotKey(Me.Handle, 1, MOD_CONTROL, Keys.D)")
@@ -509,7 +511,34 @@ Public Class Form1
     'Dieser Sub wird verwendet, um die Einstellungen zu laden.
     Public Sub New()
         InitializeComponent()
-
+        ToolBarPanel.BackColor = Theme.Chrome
+        TextBox1.Font = Theme.UiFont(10.5F)
+        MenuPainter.Apply(MainMenu)
+        MenuPainter.Apply(ContextMenuStrip1)
+        LayoutChrome()
+        AddHandler SystemEvents.UserPreferenceChanged, Sub(sender, e) Theme.FollowWindows()
+    End Sub
+    'Wechselt zwischen hell und dunkel, ohne dass die App neu starten muss
+    Public Overrides Sub ApplyTheme()
+        MyBase.ApplyTheme()
+        ToolBarPanel.BackColor = Theme.Chrome
+        MenuPainter.Recolor(MainMenu)
+        MenuPainter.Recolor(ContextMenuStrip1)
+        For Each page As TabPage In TabControl1.TabPages
+            For Each webView In page.Controls.OfType(Of WebView2)()
+                StylePage(webView)
+            Next
+        Next
+        If AIWebView IsNot Nothing Then StylePage(AIWebView)
+    End Sub
+    'Webseiten, die beides anbieten, erscheinen im selben Design wie die App
+    Private Sub StylePage(webView As WebView2)
+        webView.DefaultBackgroundColor = Theme.Surface
+        If webView.CoreWebView2 Is Nothing Then Return
+        Dim scheme = CoreWebView2PreferredColorScheme.Auto
+        If Theme.Mode = ThemeMode.Light Then scheme = CoreWebView2PreferredColorScheme.Light
+        If Theme.Mode = ThemeMode.Dark Then scheme = CoreWebView2PreferredColorScheme.Dark
+        webView.CoreWebView2.Profile.PreferredColorScheme = scheme
     End Sub
     Private Async Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         '
@@ -736,6 +765,7 @@ Public Class Form1
             booting.bootprogress.Value = 0
             ' Setzt die Version
             MainVersion = "2025.09.27"
+            booting.Label1.Text = MainVersion
             FrontEndVersion = "6.0"
             MicrosoftWebWebView2CoreVersion = "1.0.3485.44"
             MicrosoftWebWebView2WinFormsVersion = "1.0.3485.44"
@@ -857,12 +887,10 @@ Public Class Form1
                             ConnectToNAS.Cancel.Text = "Abbrechen"
                             AppInfoToolStripMenuItem.Text = "Über WebConnect"
                             Language = "de"
-                            WebConnectToolStripMenuItem.Text = "WebConnect"
                             ExitToolStripMenuItem.Text = "Beenden"
                             RebootToolStripMenuItem.Text = "Neustarten"
                             AppInfoToolStripMenuItem.Text = "Über WebConnect"
                             SettingsToolStripMenuItem.Text = "Einstellungen"
-                            NavigationToolStripMenuItem.Text = "Navigation"
                             ForwardToolStripMenuItem.Text = "Vor"
                             BackToolStripMenuItem.Text = "Zurück"
                             ReloadToolStripMenuItem.Text = "Aktualisieren"
@@ -879,22 +907,17 @@ Public Class Form1
                             MoveTabToContextMenuToolStripMenuItem.Text = "Tab bewegen nach..."
                             LeftContextMenuToolStripMenuItem.Text = "links"
                             RightContextMenuToolStripMenuItem1.Text = "rechts"
-                            WebConnectToolStripMenuItem.Text = "WebConnect"
-                            NavigationToolStripMenuItem.Text = "Navigation"
 
                             Text = "Lade Hauptfenster... Warte kurz"
-                            Dim toolTip1 As New ToolTip
-                            toolTip1.SetToolTip(BackButton, "Navigiert auf der Internetseite zurück
-            bzw. navigiert zur vorherigen Internetseite")
-                            toolTip1.SetToolTip(ForwardButton, "Navigiert auf der Internetseite vor
-            bzw. navigiert zur nächsten geöffneten Internetseite")
-                            toolTip1.SetToolTip(Search, "Sucht nach der URL, was in die Textbox eingegeben worden ist")
+                            Dim toolTip1 As New ModernToolTip
+                            toolTip1.SetToolTip(BackButton, "Navigiert auf der Internetseite zurück bzw. navigiert zur vorherigen Internetseite")
+                            toolTip1.SetToolTip(ForwardButton, "Navigiert auf der Internetseite vor bzw. navigiert zur nächsten geöffneten Internetseite")
+                            toolTip1.SetToolTip(SearchButton, "Sucht nach der URL, was in die Textbox eingegeben worden ist")
                             toolTip1.SetToolTip(Refresh, "Lädt eine Internetseite neu")
                             toolTip1.SetToolTip(Cancel, "Bricht das Laden einer Internetseite ab")
                             toolTip1.SetToolTip(ShortcutsButton, "Ruft Verknüpfungen zu verschiedenen Internetseiten auf")
-                            toolTip1.SetToolTip(Home, "Navigiert zu Startseite")
-                            toolTip1.SetToolTip(AddTabButton, "Fügt einen Tab hinzu")
-                            toolTip1.SetToolTip(MagicAILink, "MagicAI Link")
+                            toolTip1.SetToolTip(HomeButton, "Navigiert zu Startseite")
+                            toolTip1.SetToolTip(MagicAILinkButton, "MagicAI Link")
 
                             ExitToolStripMenuItem.Text = "Beenden"
                             TextBox1.PlaceholderText = "Hier URL eingeben"
@@ -942,8 +965,6 @@ Programmierer: PhilConnected (Phileas Melchert)
                             '"
                             'Launcher.ManualConnection.Text = "Enter IP address instead"
 
-                            WebConnectToolStripMenuItem.Text = "WebConnect"
-                            NavigationToolStripMenuItem.Text = "Navigation"
                             Language = "en"
                             QuickInfo.IsBalloon = True
                             Debug.WriteLine("enregistry")
@@ -951,19 +972,15 @@ Programmierer: PhilConnected (Phileas Melchert)
                             ' WebView2-Komponente starten
                             Await WebView21.EnsureCoreWebView2Async()
                             Text = "Loading main window... Please wait"
-                            Dim toolTip1 As New ToolTip
-                            toolTip1.SetToolTip(BackButton, "Navigates back on the website 
-            or navigates to the previous website")
-                            toolTip1.SetToolTip(ForwardButton, "Navigates the website 
-            or navigates to the next open website")
-                            toolTip1.SetToolTip(Search, "Searches for the URL 
-            that has been typed in the text box")
+                            Dim toolTip1 As New ModernToolTip
+                            toolTip1.SetToolTip(BackButton, "Navigates back on the website or navigates to the previous website")
+                            toolTip1.SetToolTip(ForwardButton, "Navigates the website or navigates to the next open website")
+                            toolTip1.SetToolTip(SearchButton, "Searches for the URL that has been typed in the text box")
                             toolTip1.SetToolTip(Refresh, "Reloads a web page")
                             toolTip1.SetToolTip(Cancel, "Cancels the loading of a web page")
                             toolTip1.SetToolTip(ShortcutsButton, "Calls up links to different websites")
-                            toolTip1.SetToolTip(Home, "Navigates to Home")
-                            toolTip1.SetToolTip(AddTabButton, "Adds a Tab")
-                            toolTip1.SetToolTip(MagicAILink, "MagicAI Link")
+                            toolTip1.SetToolTip(HomeButton, "Navigates to Home")
+                            toolTip1.SetToolTip(MagicAILinkButton, "MagicAI Link")
 
 
                             'französisch
@@ -987,26 +1004,20 @@ Programmierer: PhilConnected (Phileas Melchert)
                             MoveTabToContextMenuToolStripMenuItem.Text = "Déplacer l'onglet vers..."
                             LeftContextMenuToolStripMenuItem.Text = "Liens"
                             RightContextMenuToolStripMenuItem1.Text = "Droite"
-                            WebConnectToolStripMenuItem.Text = "WebConnect"
-                            NavigationToolStripMenuItem.Text = "Navigation"
                             Text = "WebConnect pour Windows"
                             Language = "fr"
                             QuickInfo.IsBalloon = True
                             Text = "Chargement de la fenêtre principale... Attendez un instant"
-                            Dim toolTip1 As New ToolTip
-                            toolTip1.SetToolTip(BackButton, "Navigue de nouveau sur le site Web 
-            ou navigue vers le site Web précédent")
-                            toolTip1.SetToolTip(ForwardButton, "Navigue sur le site Web 
-            ou navigue jusqu’au prochain site Web ouvert")
+                            Dim toolTip1 As New ModernToolTip
+                            toolTip1.SetToolTip(BackButton, "Navigue de nouveau sur le site Web ou navigue vers le site Web précédent")
+                            toolTip1.SetToolTip(ForwardButton, "Navigue sur le site Web ou navigue jusqu’au prochain site Web ouvert")
                             booting.bootprogress.Value = 75
-                            toolTip1.SetToolTip(Search, "Recherche l’URL 
-            qui a été saisie dans la zone de texte")
+                            toolTip1.SetToolTip(SearchButton, "Recherche l’URL qui a été saisie dans la zone de texte")
                             toolTip1.SetToolTip(Refresh, "Recharge une page web")
                             toolTip1.SetToolTip(Cancel, "Annule le chargement d’une page web")
                             toolTip1.SetToolTip(ShortcutsButton, "Appelle des liens vers différents sites Web")
-                            toolTip1.SetToolTip(Home, "Navigue jusqu’à la page d’accueil")
-                            toolTip1.SetToolTip(AddTabButton, "Onglet ajouté")
-                            toolTip1.SetToolTip(MagicAILink, "MagicAI Link")
+                            toolTip1.SetToolTip(HomeButton, "Navigue jusqu’à la page d’accueil")
+                            toolTip1.SetToolTip(MagicAILinkButton, "MagicAI Link")
 
                             'spanisch
                         Case "es"
@@ -1029,25 +1040,19 @@ Programmierer: PhilConnected (Phileas Melchert)
                             MoveTabToContextMenuToolStripMenuItem.Text = "Mover pestaña a..."
                             LeftContextMenuToolStripMenuItem.Text = "izquierda"
                             RightContextMenuToolStripMenuItem1.Text = "bien"
-                            WebConnectToolStripMenuItem.Text = "WebConnect"
-                            NavigationToolStripMenuItem.Text = "Navegación"
                             Text = "WebConnect para Windows"
                             Language = "es"
                             QuickInfo.IsBalloon = True
                             Text = "Cargando ventana principal... Espere un momento"
-                            Dim toolTip1 As New ToolTip
-                            toolTip1.SetToolTip(BackButton, "Navega hacia atrás en el sitio web 
-            o navega al sitio web anterior")
-                            toolTip1.SetToolTip(ForwardButton, "Navegue por el sitio web 
-            o navegue hasta el siguiente sitio web abierto")
-                            toolTip1.SetToolTip(Search, "Busca la dirección URL 
-            que se introdujo en el cuadro de texto")
+                            Dim toolTip1 As New ModernToolTip
+                            toolTip1.SetToolTip(BackButton, "Navega hacia atrás en el sitio web o navega al sitio web anterior")
+                            toolTip1.SetToolTip(ForwardButton, "Navegue por el sitio web o navegue hasta el siguiente sitio web abierto")
+                            toolTip1.SetToolTip(SearchButton, "Busca la dirección URL que se introdujo en el cuadro de texto")
                             toolTip1.SetToolTip(Refresh, "Volver a cargar una página web")
                             toolTip1.SetToolTip(Cancel, "Cancela la carga de una página web")
                             toolTip1.SetToolTip(ShortcutsButton, "Invoca enlaces a diferentes sitios web")
-                            toolTip1.SetToolTip(Home, "Vaya a la página de inicio")
-                            toolTip1.SetToolTip(AddTabButton, "Nueva pestaña")
-                            toolTip1.SetToolTip(MagicAILink, "MagicAI Link")
+                            toolTip1.SetToolTip(HomeButton, "Vaya a la página de inicio")
+                            toolTip1.SetToolTip(MagicAILinkButton, "MagicAI Link")
 
                             'italienisch
                         Case "it"
@@ -1071,20 +1076,18 @@ Programmierer: PhilConnected (Phileas Melchert)
                             MoveTabToContextMenuToolStripMenuItem.Text = "Sposta scheda in..."
                             LeftContextMenuToolStripMenuItem.Text = "sinistra"
                             RightContextMenuToolStripMenuItem1.Text = "destra"
-                            WebConnectToolStripMenuItem.Text = "WebConnect"
-                            NavigationToolStripMenuItem.Text = "Navigazione"
                             Language = "it"
                             QuickInfo.IsBalloon = True
                             Text = "Caricamento della finestra principale... Attendere un attimo"
-                            Dim toolTip1 As New ToolTip
+                            Dim toolTip1 As New ModernToolTip
                             toolTip1.SetToolTip(BackButton, "Naviga nuovamente sul sito Web")
                             toolTip1.SetToolTip(ForwardButton, "Naviga sul sito Web")
-                            toolTip1.SetToolTip(Search, "Cerca l'URL")
+                            toolTip1.SetToolTip(SearchButton, "Cerca l'URL")
                             toolTip1.SetToolTip(Refresh, "Ricarica una pagina Web")
                             toolTip1.SetToolTip(Cancel, "Annulla il caricamento di una pagina Web")
                             toolTip1.SetToolTip(ShortcutsButton, "Chiama collegamenti a diversi siti Web")
-                            toolTip1.SetToolTip(Home, "Vai alla pagina iniziale")
-                            toolTip1.SetToolTip(MagicAILink, "MagicAI Link")
+                            toolTip1.SetToolTip(HomeButton, "Vai alla pagina iniziale")
+                            toolTip1.SetToolTip(MagicAILinkButton, "MagicAI Link")
 
                             'türkisch
                         Case "tr"
@@ -1107,23 +1110,19 @@ Programmierer: PhilConnected (Phileas Melchert)
                             MoveTabToContextMenuToolStripMenuItem.Text = "Sekmeyi Şuraya Taşı..."
                             LeftContextMenuToolStripMenuItem.Text = "sol"
                             RightContextMenuToolStripMenuItem1.Text = "sağ"
-                            WebConnectToolStripMenuItem.Text = "WebConnect"
-                            NavigationToolStripMenuItem.Text = "Navigasyon"
                             Text = "Windows için WebConnect"
                             Language = "tr"
                             QuickInfo.IsBalloon = True
                             Text = "Ana pencere yükleniyor... Bir dakika bekleyin"
-                            Dim toolTip1 As New ToolTip
-                            toolTip1.SetToolTip(BackButton, "Web sitesine geri döndüğünde 
-            veya önceki web sitesine gittiğinde")
-                            toolTip1.SetToolTip(ForwardButton, "Web sitesine gidin 
-            veya bir sonraki açık web sitesine gidin")
-                            toolTip1.SetToolTip(Search, "Metin kutusuna girilen URL'yi bulun")
+                            Dim toolTip1 As New ModernToolTip
+                            toolTip1.SetToolTip(BackButton, "Web sitesine geri döndüğünde veya önceki web sitesine gittiğinde")
+                            toolTip1.SetToolTip(ForwardButton, "Web sitesine gidin veya bir sonraki açık web sitesine gidin")
+                            toolTip1.SetToolTip(SearchButton, "Metin kutusuna girilen URL'yi bulun")
                             toolTip1.SetToolTip(Refresh, "Web sayfasını yeniden yükleme")
                             toolTip1.SetToolTip(Cancel, "Bir web sayfasının yüklenmesini iptal etme")
                             toolTip1.SetToolTip(ShortcutsButton, "Farklı web sitelerine bağlantılar çağırır")
-                            toolTip1.SetToolTip(Home, "Ana sayfaya git")
-                            toolTip1.SetToolTip(MagicAILink, "MagicAILink")
+                            toolTip1.SetToolTip(HomeButton, "Ana sayfaya git")
+                            toolTip1.SetToolTip(MagicAILinkButton, "MagicAILink")
 
                     End Select
 
@@ -1197,7 +1196,7 @@ Programmierer: PhilConnected (Phileas Melchert)
             Try
                 Dim WebConnectAdminDesignerValuesMainWindowWindowAcceptButtonCurrentValue As Object = Registry.GetValue(WebConnectAdminDesignerValuesMainWindowWindowPath, WebConnectAdminDesignerValuesMainWindowWindowValueName, Nothing)
                 If WebConnectAdminDesignerValuesMainWindowWindowAcceptButtonCurrentValue IsNot Nothing AndAlso WebConnectAdminDesignerValuesMainWindowWindowAcceptButtonCurrentValue.ToString() = WebConnectAdminDesignerValuesMainWindowWindowAcceptButtonExpectedValueHome Then
-                    AcceptButton = Home
+                    AcceptButton = HomeButton
                 End If
             Catch ex As Exception
             End Try
@@ -1211,7 +1210,7 @@ Programmierer: PhilConnected (Phileas Melchert)
             Try
                 Dim WebConnectAdminDesignerValuesMainWindowWindowAcceptButtonCurrentValue As Object = Registry.GetValue(WebConnectAdminDesignerValuesMainWindowWindowPath, WebConnectAdminDesignerValuesMainWindowWindowValueName, Nothing)
                 If WebConnectAdminDesignerValuesMainWindowWindowAcceptButtonCurrentValue IsNot Nothing AndAlso WebConnectAdminDesignerValuesMainWindowWindowAcceptButtonCurrentValue.ToString() = WebConnectAdminDesignerValuesMainWindowWindowAcceptButtonExpectedValueSearch Then
-                    AcceptButton = Search
+                    AcceptButton = SearchButton
                 End If
             Catch ex As Exception
             End Try
@@ -1303,6 +1302,7 @@ Programmierer: PhilConnected (Phileas Melchert)
             '    End If
             '    End If
 
+            ApplyLanguageToChrome()
             Padding = New Padding(0)
             Margin = New Padding(0)
             TabControl1.Margin = New Padding(0)
@@ -1394,6 +1394,10 @@ BREAKING NEWS!!!
             booting.bootprogress.Value = 100
             Me.Text = "WebConnect 2025"
             BootCompleted = True
+            'Verkleinert soll das Fenster vollständig auf den Bildschirm passen
+            Dim screenArea = Screen.FromControl(Me).WorkingArea
+            Dim normalSize As New Size(Math.Min(Me.RestoreBounds.Width, screenArea.Width * 4 \ 5), Math.Min(Me.RestoreBounds.Height, screenArea.Height * 4 \ 5))
+            Me.Bounds = New Rectangle(screenArea.Left + (screenArea.Width - normalSize.Width) \ 2, screenArea.Top + (screenArea.Height - normalSize.Height) \ 2, normalSize.Width, normalSize.Height)
             Me.WindowState = FormWindowState.Maximized
             Me.BringToFront()
             booting.Close()
@@ -1513,9 +1517,9 @@ BREAKING NEWS!!!
                     Exit For
                 End If
             Next
-            If TabdragdropIndex >= 0 Then
-                TabControl1.DoDragDrop(TabControl1.TabPages(TabdragdropIndex), DragDropEffects.Move)
-            End If
+            'Das Verschieben beginnt erst in TabControl1_MouseMove, damit ein einfacher Klick nur auswählt
+            draggingTab = TabdragdropIndex >= 0
+            dragStart = e.Location
         End If
     End Sub
     Private Sub TabControl1_DragOver(sender As Object, e As DragEventArgs) Handles TabControl1.DragOver
@@ -1598,7 +1602,7 @@ BREAKING NEWS!!!
 
     End Sub
 
-    Private Sub Cancel_Click(sender As Object, e As EventArgs)
+    Private Sub Cancel_Click(sender As Object, e As EventArgs) Handles Cancel.Click
         Dim webView = GetCurrentWebView()
 
         If webView IsNot Nothing Then
@@ -1880,6 +1884,8 @@ BREAKING NEWS!!!
         ' End If
 
         newWebView.Dock = DockStyle.Fill
+        newTabPage.BackColor = Theme.Surface
+        newWebView.DefaultBackgroundColor = Theme.Surface
         newTabPage.Controls.Add(newWebView)
         TabControl1.TabPages.Add(newTabPage)
         TabControl1.SelectedTab = newTabPage
@@ -1887,22 +1893,21 @@ BREAKING NEWS!!!
     End Sub
     Private Async Sub InitializeWebView(webView As WebView2, url As String)
         Try
+            TabControl1.SetLoading(CType(webView.Parent, TabPage), True)
             Await webView.EnsureCoreWebView2Async(Nothing)
+            StylePage(webView)
             webView.CoreWebView2.Navigate(url)
             AddHandler webView.CoreWebView2.NavigationCompleted, Sub(sender, args)
                                                                      UpdateTabName(webView)
                                                                  End Sub
             AddHandler webView.CoreWebView2.ProcessFailed, AddressOf WebView_ProcessFailed
+            ConnectChrome(webView)
 
-            BackButton.Enabled = True
-            ForwardButton.Enabled = True
             TextBox1.Enabled = True
-            AddTabButton.Enabled = True
-            Search.Enabled = True
+            SearchButton.Enabled = True
             Refresh.Enabled = True
-            Home.Enabled = True
+            HomeButton.Enabled = True
             ShortcutsButton.Enabled = True
-            NavigationToolStripMenuItem.Enabled = True
             Try
                 If WebView21.CoreWebView2 IsNot Nothing Then
                     WebView21.CoreWebView2.Settings.UserAgent = "WebConnect"
@@ -2238,6 +2243,105 @@ BREAKING NEWS!!!
     End Sub
 
     Private Sub TabControl1_SelectedIndexChanged(sender As Object, e As EventArgs) Handles TabControl1.SelectedIndexChanged
+        UpdateChrome()
+    End Sub
+
+    'Verbindet eine WebView mit Tableiste, Adressleiste und Navigationsknöpfen
+    Private Sub ConnectChrome(webView As WebView2)
+        Dim page = CType(webView.Parent, TabPage)
+        AddHandler webView.CoreWebView2.NavigationStarting, Sub(sender, args)
+                                                                TabControl1.SetLoading(page, True)
+                                                                UpdateChrome()
+                                                            End Sub
+        AddHandler webView.CoreWebView2.NavigationCompleted, Sub(sender, args)
+                                                                 TabControl1.SetLoading(page, False)
+                                                                 UpdateChrome()
+                                                             End Sub
+        AddHandler webView.CoreWebView2.DocumentTitleChanged, Sub(sender, args)
+                                                                  Dim title = webView.CoreWebView2.DocumentTitle
+                                                                  If title <> "" Then page.Text = title
+                                                              End Sub
+        AddHandler webView.CoreWebView2.SourceChanged, Sub(sender, args) UpdateChrome()
+        AddHandler webView.CoreWebView2.HistoryChanged, Sub(sender, args) UpdateChrome()
+        AddHandler webView.CoreWebView2.FaviconChanged, Sub(sender, args) LoadFavicon(webView, page)
+    End Sub
+    Private Async Sub LoadFavicon(webView As WebView2, page As TabPage)
+        Try
+            If webView.CoreWebView2.FaviconUri = "" Then
+                TabControl1.SetFavicon(page, Nothing)
+                Return
+            End If
+            Using stream = Await webView.CoreWebView2.GetFaviconAsync(CoreWebView2FaviconImageFormat.Png)
+                If stream Is Nothing OrElse stream.Length = 0 Then Return
+                Using picture = Image.FromStream(stream)
+                    TabControl1.SetFavicon(page, New Bitmap(picture))
+                End Using
+            End Using
+        Catch ex As Exception
+            'Ohne Symbol zeigt der Tab eine Weltkugel
+        End Try
+    End Sub
+
+    'Adresse, Navigationsknöpfe und Laden/Abbrechen an den ausgewählten Tab anpassen
+    Private Sub UpdateChrome()
+        Dim webView = GetCurrentWebView()
+        Dim core As CoreWebView2 = Nothing
+        Try
+            core = webView?.CoreWebView2
+        Catch ex As Exception
+            'Die WebView wurde gerade geschlossen
+        End Try
+        BackButton.Enabled = core IsNot Nothing AndAlso core.CanGoBack
+        ForwardButton.Enabled = core IsNot Nothing AndAlso core.CanGoForward
+        Dim loading = TabControl1.SelectedTab IsNot Nothing AndAlso BrowserTabs.StateOf(TabControl1.SelectedTab).IsLoading
+        If Cancel.Visible <> loading Then
+            Cancel.Visible = loading
+            Refresh.Visible = Not loading
+        End If
+        Dim address = If(core Is Nothing OrElse core.Source = "about:blank", "", core.Source)
+        AddressBar1.Address = address
+        'Eine angefangene Eingabe nicht überschreiben
+        If Not (TextBox1.Focused AndAlso TextBox1.Modified) Then TextBox1.Text = address
+    End Sub
+
+    'Texte, die nicht direkt an einem übersetzten Element hängen
+    Private Sub ApplyLanguageToChrome()
+        TabControl1.EmptyText = NewTabToolStripMenuItem.Text
+        Dim control = If(CStr(Language) = "de", "Strg", "Ctrl")
+        NewTabToolStripMenuItem.ShortcutKeyDisplayString = control & "+T"
+        CloseTabToolStripMenuItem.ShortcutKeyDisplayString = control & "+W"
+        BackButton.AccessibleName = BackToolStripMenuItem.Text
+        ForwardButton.AccessibleName = ForwardToolStripMenuItem.Text
+        Refresh.AccessibleName = ReloadToolStripMenuItem.Text
+        HomeButton.AccessibleName = HomepageToolStripMenuItem.Text
+        TextBox1.AccessibleName = TextBox1.PlaceholderText
+        MagicAILinkButton.AccessibleName = "MagicAI Link"
+    End Sub
+
+    Private Sub ShowMainMenu()
+        CloseTabToolStripMenuItem.Enabled = TabControl1.TabCount > 0
+        MoveTabToToolStripMenuItem.Enabled = TabControl1.TabCount > 1
+        BackToolStripMenuItem.Enabled = BackButton.Enabled
+        ForwardToolStripMenuItem.Enabled = ForwardButton.Enabled
+        MainMenu.Show(TabControl1, TabControl1.MenuAnchor)
+    End Sub
+    Private Sub TabControl1_MenuRequested(sender As Object, e As EventArgs) Handles TabControl1.MenuRequested
+        ShowMainMenu()
+    End Sub
+    Private Sub TabControl1_NewTabRequested(sender As Object, e As EventArgs) Handles TabControl1.NewTabRequested
+        newTab()
+    End Sub
+    Private Sub TabControl1_CloseTabRequested(page As TabPage) Handles TabControl1.CloseTabRequested
+        MouseOnTab = page
+        TabSchließenToolStripMenuItem_Click(TabControl1, EventArgs.Empty)
+    End Sub
+
+    'Tableiste und Fensterknöpfe liegen in der Titelleiste
+    Protected Overrides Function ChromeHitTest(point As Point) As Integer
+        Return TabControl1.ChromeHitTest(point)
+    End Function
+    Protected Overrides Sub ChromeHover(hit As Integer, pressed As Boolean)
+        TabControl1.HoverCaptionButton(hit, pressed)
     End Sub
 
     Private Sub TabSchließenToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles CloseTabToolStripMenuItem.Click
@@ -2305,52 +2409,24 @@ BREAKING NEWS!!!
         End If
     End Sub
 
-    Private Sub Home_Click_2(sender As Object, e As EventArgs) Handles Home.Click
-        Startpage()
-    End Sub
 
     Private isNarrow As Boolean = False
 
-    Private Async Sub MagicAILink_Click(sender As Object, e As EventArgs) Handles MagicAILink.Click
-        MagicAILinkExecute()
-    End Sub
-    Private Sub AIWebView_VisibleChanged(sender As Object, e As EventArgs)
-        If AIWebView.Visible Then
-            AIWebView.Width = CInt(Me.ClientSize.Width * 0.25) - spacing
-            AIWebView.Height = TabControl1.Height
-            AIWebView.Left = TabControl1.Right + spacing
-            AIWebView.Top = TabControl1.Top
-            AIWebView.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Right
-        End If
-    End Sub
-    Private Async Sub Form1_Resize(sender As Object, es As EventArgs)
-        Dim webView As WebView2 = TabControl1.SelectedTab?.Controls.OfType(Of WebView2)().FirstOrDefault()
-        If webView IsNot Nothing AndAlso Me.TopMost Then
-            webView.Dock = DockStyle.Fill
-        End If
-        If AIWebView IsNot Nothing AndAlso AIWebView.Visible Then
-            AIWebView_VisibleChanged(AIWebView, EventArgs.Empty)
-        End If
-
-    End Sub
     Private Async Sub MagicAILinkExecute()
 
 
         If isNarrow Then
-            ' Setze die Breite der TabControl1 auf 100% der Formularbreite
-            TabControl1.Width = Me.ClientSize.Width
             If AIWebView IsNot Nothing Then
                 AIWebView.Visible = False
             End If
         Else
-            ' Setze die Breite der TabControl1 auf 75% der Formularbreite
-            TabControl1.Width = CInt(Me.ClientSize.Width * 0.75) - spacing
             ' WebView22 erzeugen und konfigurieren, falls sie noch nicht existiert
             If AIWebView Is Nothing Then
                 AIWebView = New WebView2() With {
                     .Visible = False
                 }
                 Await AIWebView.EnsureCoreWebView2Async(Nothing)
+                StylePage(AIWebView)
                 Dim WebConnectUserSettingsMagicAILinkSettingsPath As String = "HKEY_CURRENT_USER\Software\WebConnect\User\Settings\MagicAILinkSettings"
                 Dim WebConnectUserSettingsDefaultChatbotValueName As String = "DefaultChatbot"
                 Dim DefaultChatbotExpectedValueMicrosoftCopilot As String = "Microsoft Copilot"
@@ -2386,12 +2462,13 @@ BREAKING NEWS!!!
                 ' End If
                 '
                 Me.Controls.Add(AIWebView)
-                AddHandler AIWebView.VisibleChanged, AddressOf AIWebView_VisibleChanged
             End If
             AIWebView.Visible = True
         End If
         ' Umschalten des Zustands
         isNarrow = Not isNarrow
+        MagicAILinkButton.Checked = isNarrow
+        LayoutChrome()
 
     End Sub
 
@@ -2407,19 +2484,44 @@ BREAKING NEWS!!!
 
     End Sub
     Private Sub updateSideBar()
-        Try
-            If AIWebView IsNot Nothing AndAlso AIWebView.Visible = True Then
-                ' MagicAILinkExecute()
-                '  MagicAILinkExecute()
-                TabControl1.Height = ClientSize.Height - 79
-                AIWebView.Height = ClientSize.Height - 79
-            Else
-                TabControl1.Width = ClientSize.Width
-                TabControl1.Height = ClientSize.Height - 79
+        LayoutChrome()
+    End Sub
+
+    'Ordnet Tableiste, Werkzeugleiste, Seite und MagicAI-Seitenleiste an
+    Private Sub LayoutChrome()
+        If WindowState = FormWindowState.Minimized Then Return
+        Dim area = ClientSize
+        Dim side = If(isNarrow, Math.Max(LogicalToDeviceUnits(360), area.Width \ 4), 0)
+        TabControl1.SetBounds(0, 0, area.Width, area.Height)
+        TabControl1.SidebarWidth = If(fullscreenenabled, 0, side)
+        If AIWebView IsNot Nothing Then
+            AIWebView.Visible = isNarrow AndAlso Not fullscreenenabled
+            If AIWebView.Visible Then
+                AIWebView.Bounds = TabControl1.SidebarArea
+                AIWebView.Region = Theme.RoundedRegion(AIWebView.Size, LogicalToDeviceUnits(Theme.SheetRadius))
+                AIWebView.BringToFront()
             End If
-        Catch ex As System.NullReferenceException
-            Debug.WriteLine(ex.Message)
-        End Try
+        End If
+
+        ToolBarPanel.SetBounds(0, TabControl1.StripHeight, area.Width, TabControl1.ToolbarHeight)
+        Dim size = LogicalToDeviceUnits(34)
+        Dim y = LogicalToDeviceUnits(4)
+        Dim x = LogicalToDeviceUnits(10)
+        Dim space = LogicalToDeviceUnits(4)
+        For Each button In {BackButton, ForwardButton, Refresh, HomeButton}
+            button.SetBounds(x, y, size, size)
+            x += size + space
+        Next
+        Cancel.Bounds = Refresh.Bounds
+        Dim right = area.Width - LogicalToDeviceUnits(10) - size
+        MagicAILinkButton.SetBounds(right, y, size, size)
+        right -= size + space
+        ShortcutsButton.SetBounds(right, y, size, size)
+        'Die Adresse steht in der Fenstermitte und rückt nur zur Seite, wenn der Platz knapp wird
+        x += LogicalToDeviceUnits(8)
+        right -= LogicalToDeviceUnits(12)
+        Dim wide = Math.Max(LogicalToDeviceUnits(80), Math.Min(right - x, LogicalToDeviceUnits(780)))
+        AddressBar1.SetBounds(Math.Max(x, Math.Min((area.Width - wide) \ 2, right - wide)), y, wide, size)
     End Sub
     Private Sub LinksToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles LeftToolStripMenuItem.Click
         MoveTabLeft()
@@ -2474,8 +2576,7 @@ BREAKING NEWS!!!
     End Sub
     Dim TabdragdropIndex As Integer = -1
 
-    Private Sub WebConnectToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles WebConnectToolStripMenuItem.Click
-    End Sub
+
 
     Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles BackButton.Click
 
@@ -2492,10 +2593,6 @@ BREAKING NEWS!!!
 
     End Sub
 
-    Private Sub AddTabButton_Click(sender As Object, e As EventArgs) Handles AddTabButton.Click
-        newTab()
-
-    End Sub
 
     Private Sub PictureBox1_Click_1(sender As Object, e As EventArgs)
         Try
@@ -2527,12 +2624,11 @@ BREAKING NEWS!!!
 
     Private draggingTab As Boolean = False
     Private dragStart As Point
-    Private draggedTabIndex As Integer = -1
-    Private Sub TabControl1_MouseMove(sender As Object, e As MouseEventArgs)
-        If draggingTab AndAlso (Math.Abs(e.X - dragStart.X) > 10 OrElse Math.Abs(e.Y - dragStart.Y) > 10) Then
+    Private Sub TabControl1_MouseMove(sender As Object, e As MouseEventArgs) Handles TabControl1.MouseMove
+        If e.Button <> MouseButtons.Left Then draggingTab = False
+        If draggingTab AndAlso Math.Abs(e.X - dragStart.X) > SystemInformation.DragSize.Width * 2 Then
             draggingTab = False
-            draggedTabIndex = TabControl1.SelectedIndex ' 👉 hier speichern
-            TabControl1.DoDragDrop(draggedTabIndex, DragDropEffects.Move)
+            TabControl1.DoDragDrop(TabControl1.TabPages(TabdragdropIndex), DragDropEffects.Move)
         End If
     End Sub
 
@@ -2560,13 +2656,7 @@ BREAKING NEWS!!!
     ' Ganz oben in der Form
     Private previousWindowState As FormWindowState
     Private previousFormBorderStyle As FormBorderStyle
-    Private previousTabAppearance As TabAppearance
-    Private previousTabItemSize As Size
-    Private previousTabSizeMode As TabSizeMode
-    Dim previousTabSize As Size
-    Dim previousTabPosition As Point
-    Dim previousWebViewPosition As Point
-    Dim previousWebViewSize As Size
+    Private previousBounds As Rectangle
 
 
     ' -----------------------------
@@ -2583,15 +2673,7 @@ BREAKING NEWS!!!
             ' Vorherige Werte speichern
             previousWindowState = Me.WindowState
             previousFormBorderStyle = Me.FormBorderStyle
-            previousTabAppearance = TabControl1.Appearance
-            previousTabItemSize = TabControl1.ItemSize
-            previousTabSizeMode = TabControl1.SizeMode
-            previousTabSize = TabControl1.Size
-            previousTabPosition = TabControl1.Location
-            If webView IsNot Nothing Then
-                previousWebViewPosition = webView.Location
-                previousWebViewSize = webView.Size
-            End If
+            previousBounds = If(Me.WindowState = FormWindowState.Normal, Me.Bounds, Me.RestoreBounds)
 
             ' Monitor herausfinden
             Dim scr As Screen = Screen.FromControl(Me)
@@ -2611,22 +2693,11 @@ BREAKING NEWS!!!
             Me.TopMost = True
 
             ' UI ausblenden
-            tooltip1.Visible = False
-            BackButton.Visible = False
-            ForwardButton.Visible = False
-            TextBox1.Visible = False
-            SearchButton.Visible = False
-            AddTabButton.Visible = False
-            HomeButton.Visible = False
-            ShortcutsButton.Visible = False
-            MagicAILinkButton.Visible = False
+            ToolBarPanel.Visible = False
 
             ' Tabs & WebView auf Fill setzen
-            TabControl1.Dock = DockStyle.Fill
-            TabControl1.Appearance = TabAppearance.FlatButtons
-            TabControl1.ItemSize = New Size(0, 1)
-            TabControl1.SizeMode = TabSizeMode.Fixed
-            TabControl1.BringToFront()
+            TabControl1.ChromeVisible = False
+            LayoutChrome()
 
             If webView IsNot Nothing Then
                 webView.Dock = DockStyle.Fill
@@ -2647,36 +2718,14 @@ BREAKING NEWS!!!
         If Me.TopMost Then
             Me.TopMost = False
             Me.FormBorderStyle = previousFormBorderStyle
-            Me.WindowState = FormWindowState.Maximized
+            Me.Bounds = previousBounds
+            Me.WindowState = previousWindowState
 
             ' Tabs zurücksetzen
-            TabControl1.Appearance = previousTabAppearance
-            TabControl1.ItemSize = previousTabItemSize
-            TabControl1.SizeMode = previousTabSizeMode
-            TabControl1.Dock = DockStyle.None
-            TabControl1.Size = previousTabSize
-            TabControl1.Location = previousTabPosition
-            TabControl1.BringToFront()  ' WICHTIG: Tabs sichtbar machen
+            TabControl1.ChromeVisible = True
 
             ' UI wieder einblenden
-            tooltip1.Visible = True
-            BackButton.Visible = True
-            ForwardButton.Visible = True
-            TextBox1.Visible = True
-            SearchButton.Visible = True
-            AddTabButton.Visible = True
-            HomeButton.Visible = True
-            ShortcutsButton.Visible = True
-            MagicAILinkButton.Visible = True
-
-            ' WebView zurücksetzen
-            If webView IsNot Nothing Then
-                webView.Location = previousWebViewPosition
-                webView.Size = previousWebViewSize
-                webView.BringToFront()
-                webView.Size = previousWebViewSize
-                webView.Location = previousWebViewPosition
-            End If
+            ToolBarPanel.Visible = True
         End If
         updateSideBar()
     End Sub
@@ -2710,10 +2759,7 @@ BREAKING NEWS!!!
         ConfigUIForNewDPI()
     End Sub
     Private Sub ConfigUIForNewDPI()
-        MsgBox("systemauflösung geändert")
-        updateSideBar()
-        MagicAILinkExecute()
-        MagicAILinkExecute()
+        LayoutChrome()
     End Sub
 
 

@@ -48,7 +48,6 @@ Public Class ConnectToNAS
             FRITZNAS.Text = "FRITZ!NAS"
             ManualConnection.Text = "Stattdessen IP-Adresse eingeben"
             Cancel.Text = "Abbrechen"
-            Cancel.Left = Me.ClientSize.Width - Cancel.Width - 5
         End If
         If Form1.Language = "en" Then
             Me.Text = "Connect to NAS"

@@ -40,42 +40,42 @@ Public Class EnterCloudID
             Header.Text = "Gebe deine Cloud ID hier ein,
   um dich mit deinen Asustor-Gerät 
     zu verbinden."
-            CloudID.Text = "Cloud ID"
+            CloudID.PlaceholderText = "Cloud ID"
             ConnectWithCloudIDButton.Text = "Los"
         End If
         If Form1.Language = "en" Then
             Me.Text = "Enter Cloud ID"
             Header.Text = "Enter your Cloud ID here,
                 to connect to your Asustor device."
-            CloudID.Text = "Cloud ID"
+            CloudID.PlaceholderText = "Cloud ID"
             ConnectWithCloudIDButton.Text = "Go"
         End If
         If Form1.Language = "fr" Then
             Me.Text = "Entrer l'ID Cloud"
             Header.Text = "Entrez votre ID Cloud ici,
                 pour vous connecter à votre appareil Asustor."
-            CloudID.Text = "ID Cloud"
+            CloudID.PlaceholderText = "ID Cloud"
             ConnectWithCloudIDButton.Text = "Aller"
         End If
         If Form1.Language = "es" Then
             Me.Text = "Introducir ID de nube"
             Header.Text = "Introduce tu ID de nube aquí,
                 para conectarte a tu dispositivo Asustor."
-            CloudID.Text = "ID de nube"
+            CloudID.PlaceholderText = "ID de nube"
             ConnectWithCloudIDButton.Text = "Ir"
         End If
         If Form1.Language = "it" Then
             Me.Text = "Inserisci ID Cloud"
             Header.Text = "Inserisci qui il tuo ID Cloud,
                 per connetterti al tuo dispositivo Asustor."
-            CloudID.Text = "ID Cloud"
+            CloudID.PlaceholderText = "ID Cloud"
             ConnectWithCloudIDButton.Text = "Vai"
         End If
         If Form1.Language = "tr" Then
             Me.Text = "Bulut Kimliğini Girin"
             Header.Text = "Asustor cihazınıza bağlanmak için
                 Bulut Kimliğinizi buraya girin."
-            CloudID.Text = "Bulut Kimliği"
+            CloudID.PlaceholderText = "Bulut Kimliği"
             ConnectWithCloudIDButton.Text = "Git"
         End If
     End Sub

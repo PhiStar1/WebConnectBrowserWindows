@@ -1,5 +1,6 @@
-﻿Partial Class Reboot
-    Inherits System.Windows.Forms.Form
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+Partial Class Reboot
+    Inherits ModernForm
 
     'Das Formular überschreibt den Löschvorgang, um die Komponentenliste zu bereinigen.
     <System.Diagnostics.DebuggerNonUserCode()>
@@ -21,77 +22,95 @@
     'Das Bearbeiten mit dem Code-Editor ist nicht möglich.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        RebootWebConnect = New Label()
-        Cancel = New Label()
-        Description = New Label()
-        Header = New Label()
+        Header = New HeadingLabel()
+        Description = New BodyLabel()
+        RebootWebConnect = New ActionButton()
+        Cancel = New ActionButton()
+        Actions = New FlowLayoutPanel()
+        Root = New TableLayoutPanel()
+        Actions.SuspendLayout()
+        Root.SuspendLayout()
         SuspendLayout()
-        ' 
-        ' RebootWebConnect
-        ' 
-        RebootWebConnect.AutoSize = True
-        RebootWebConnect.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        RebootWebConnect.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        RebootWebConnect.Location = New Point(693, 222)
-        RebootWebConnect.Name = "RebootWebConnect"
-        RebootWebConnect.Size = New Size(233, 25)
-        RebootWebConnect.TabIndex = 7
-        RebootWebConnect.Text = "Reboot.RebootWebConnect"
-        ' 
-        ' Cancel
-        ' 
-        Cancel.AutoSize = True
-        Cancel.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Cancel.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Cancel.Location = New Point(589, 222)
-        Cancel.Name = "Cancel"
-        Cancel.Size = New Size(125, 25)
-        Cancel.TabIndex = 6
-        Cancel.Text = "Reboot.Cancel"
-        ' 
-        ' Description
-        ' 
-        Description.AutoSize = True
-        Description.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Description.Font = New Font("Microsoft Sans Serif", 10.0F, FontStyle.Bold)
-        Description.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Description.Location = New Point(12, 101)
-        Description.Name = "Description"
-        Description.Size = New Size(194, 25)
-        Description.TabIndex = 5
-        Description.Text = "Reboot.Description"
         ' 
         ' Header
         ' 
-        Header.AutoSize = True
-        Header.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Header.Font = New Font("Microsoft Sans Serif", 22.0F, FontStyle.Bold)
-        Header.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Header.Location = New Point(12, 13)
+        Header.Text = "Reboot WebConnect"
         Header.Name = "Header"
-        Header.Size = New Size(330, 52)
-        Header.TabIndex = 4
-        Header.Text = "Reboot.Header"
+        Header.TabIndex = 0
+        ' 
+        ' Description
+        ' 
+        Description.Text = "Reboot.Description"
+        Description.Name = "Description"
+        Description.TabIndex = 1
+        ' 
+        ' RebootWebConnect
+        ' 
+        RebootWebConnect.Primary = True
+        RebootWebConnect.Text = "Reboot"
+        RebootWebConnect.Name = "RebootWebConnect"
+        RebootWebConnect.TabIndex = 2
+        ' 
+        ' Cancel
+        ' 
+        Cancel.Text = "Cancel"
+        Cancel.Name = "Cancel"
+        Cancel.TabIndex = 3
+        ' 
+        ' Actions
+        ' 
+        Actions.AutoSize = True
+        Actions.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Actions.Controls.Add(RebootWebConnect)
+        Actions.Controls.Add(Cancel)
+        Actions.Anchor = AnchorStyles.Right
+        Actions.FlowDirection = FlowDirection.RightToLeft
+        Actions.Margin = New Padding(0, 18, 0, 0)
+        Actions.WrapContents = False
+        Actions.Name = "Actions"
+        Actions.TabIndex = 4
+        ' 
+        ' Root
+        ' 
+        Root.AutoSize = True
+        Root.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Root.ColumnCount = 1
+        Root.ColumnStyles.Add(New ColumnStyle())
+        Root.Controls.Add(Header, 0, 0)
+        Root.Controls.Add(Description, 0, 1)
+        Root.Controls.Add(Actions, 0, 2)
+        Root.RowCount = 3
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.Location = New Point(0, 0)
+        Root.Padding = New Padding(28, 18, 28, 26)
+        Root.Name = "Root"
+        Root.TabIndex = 5
         ' 
         ' Reboot
         ' 
-        AutoScaleDimensions = New SizeF(10.0F, 25.0F)
-        AutoScaleMode = AutoScaleMode.Font
-        BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        ClientSize = New Size(800, 261)
-        Controls.Add(RebootWebConnect)
-        Controls.Add(Cancel)
-        Controls.Add(Description)
-        Controls.Add(Header)
-        ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
+        AutoScaleDimensions = New SizeF(96F, 96F)
+        AutoScaleMode = AutoScaleMode.Dpi
+        AcceptButton = RebootWebConnect
+        CancelButton = Cancel
+        AutoSize = True
+        AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Controls.Add(Root)
         Name = "Reboot"
         Text = "WebConnect.Reboot"
+        Root.ResumeLayout(False)
+        Root.PerformLayout()
+        Actions.ResumeLayout(False)
+        Actions.PerformLayout()
         ResumeLayout(False)
         PerformLayout()
     End Sub
 
-    Friend WithEvents RebootWebConnect As Label
-    Friend WithEvents Cancel As Label
-    Friend WithEvents Description As Label
-    Friend WithEvents Header As Label
+    Friend WithEvents Header As HeadingLabel
+    Friend WithEvents Description As BodyLabel
+    Friend WithEvents RebootWebConnect As ActionButton
+    Friend WithEvents Cancel As ActionButton
+    Friend WithEvents Actions As FlowLayoutPanel
+    Friend WithEvents Root As TableLayoutPanel
 End Class

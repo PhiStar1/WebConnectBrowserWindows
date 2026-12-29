@@ -1,5 +1,6 @@
-﻿Partial Class Launcher
-    Inherits System.Windows.Forms.Form
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+Partial Class Launcher
+    Inherits ModernForm
 
     'Das Formular überschreibt den Löschvorgang, um die Komponentenliste zu bereinigen.
     <System.Diagnostics.DebuggerNonUserCode()>
@@ -21,776 +22,874 @@
     'Das Bearbeiten mit dem Code-Editor ist nicht möglich.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        ChatGPT = New Button()
-        AI = New Label()
-        Soundraw = New Button()
-        ImageCreator = New Button()
-        DALLE = New Button()
-        Copilot = New Button()
-        Important = New Label()
-        Spotify = New Button()
-        Music = New Label()
-        SoundCloud = New Button()
-        AmazonMusic = New Button()
-        AppleMusic = New Button()
-        YTMusic = New Button()
-        Videos = New Label()
-        Disney = New Button()
-        Netflix = New Button()
-        AmazonPrimeVideo = New Button()
-        Sky = New Button()
-        YouTube = New Button()
-        Cloud = New Label()
-        iCloud = New Button()
-        OneDrive = New Button()
-        Dropbox = New Button()
-        GoogleDrive = New Button()
-        Devices = New Label()
-        Router = New Button()
-        NAS = New Button()
-        ManualConnection = New Label()
-        TelekomSpeedport = New Button()
-        Vodafone = New Button()
-        FRITZBox = New Button()
-        tplink = New Button()
-        Cisco = New Button()
-        DLink = New Button()
-        ASUS = New Button()
-        RouterQuestion = New Label()
-        Synology = New Button()
-        Chats = New Label()
-        Discord = New Button()
-        Snapchat = New Button()
-        Teams = New Button()
-        WhatsApp = New Button()
-        Fitness = New Label()
-        GarminConnect = New Button()
-        PolarFlow = New Button()
-        Strava = New Button()
+        AI = New BodyLabel()
+        ChatGPT = New AppTile()
+        Copilot = New AppTile()
+        DALLE = New AppTile()
+        ImageCreator = New AppTile()
+        Soundraw = New AppTile()
+        AITiles = New FlowLayoutPanel()
+        AIGroup = New TableLayoutPanel()
+        Music = New BodyLabel()
+        Spotify = New AppTile()
+        AppleMusic = New AppTile()
+        AmazonMusic = New AppTile()
+        SoundCloud = New AppTile()
+        YTMusic = New AppTile()
+        MusicTiles = New FlowLayoutPanel()
+        MusicGroup = New TableLayoutPanel()
+        Videos = New BodyLabel()
+        YouTube = New AppTile()
+        Netflix = New AppTile()
+        AmazonPrimeVideo = New AppTile()
+        Sky = New AppTile()
+        Disney = New AppTile()
+        VideosTiles = New FlowLayoutPanel()
+        VideosGroup = New TableLayoutPanel()
+        Cloud = New BodyLabel()
+        iCloud = New AppTile()
+        OneDrive = New AppTile()
+        Dropbox = New AppTile()
+        GoogleDrive = New AppTile()
+        CloudTiles = New FlowLayoutPanel()
+        CloudGroup = New TableLayoutPanel()
+        Chats = New BodyLabel()
+        Discord = New AppTile()
+        Teams = New AppTile()
+        Snapchat = New AppTile()
+        WhatsApp = New AppTile()
+        ChatsTiles = New FlowLayoutPanel()
+        ChatsGroup = New TableLayoutPanel()
+        Fitness = New BodyLabel()
+        GarminConnect = New AppTile()
+        PolarFlow = New AppTile()
+        Strava = New AppTile()
+        FitnessTiles = New FlowLayoutPanel()
+        FitnessGroup = New TableLayoutPanel()
+        Devices = New BodyLabel()
+        Router = New AppTile()
+        NAS = New AppTile()
+        DevicesTiles = New FlowLayoutPanel()
+        DevicesGroup = New TableLayoutPanel()
+        Important = New NoteLabel()
+        ServicesPanel = New TableLayoutPanel()
+        BackToServices = New IconButton()
+        RouterQuestion = New HeadingLabel()
+        RouterHeader = New FlowLayoutPanel()
+        ASUS = New AppTile()
+        FRITZBox = New AppTile()
+        Synology = New AppTile()
+        tplink = New AppTile()
+        Cisco = New AppTile()
+        DLink = New AppTile()
+        TelekomSpeedport = New AppTile()
+        Vodafone = New AppTile()
+        RouterTiles = New TableLayoutPanel()
+        ManualConnection = New ActionButton()
+        RouterPanel = New TableLayoutPanel()
+        Root = New TableLayoutPanel()
+        AITiles.SuspendLayout()
+        AIGroup.SuspendLayout()
+        MusicTiles.SuspendLayout()
+        MusicGroup.SuspendLayout()
+        VideosTiles.SuspendLayout()
+        VideosGroup.SuspendLayout()
+        CloudTiles.SuspendLayout()
+        CloudGroup.SuspendLayout()
+        ChatsTiles.SuspendLayout()
+        ChatsGroup.SuspendLayout()
+        FitnessTiles.SuspendLayout()
+        FitnessGroup.SuspendLayout()
+        DevicesTiles.SuspendLayout()
+        DevicesGroup.SuspendLayout()
+        ServicesPanel.SuspendLayout()
+        RouterHeader.SuspendLayout()
+        RouterTiles.SuspendLayout()
+        RouterPanel.SuspendLayout()
+        Root.SuspendLayout()
         SuspendLayout()
-        ' 
-        ' ChatGPT
-        ' 
-        ChatGPT.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        ChatGPT.Cursor = Cursors.Hand
-        ChatGPT.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        ChatGPT.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        ChatGPT.Location = New Point(80, 9)
-        ChatGPT.Margin = New Padding(2)
-        ChatGPT.Name = "ChatGPT"
-        ChatGPT.Size = New Size(135, 36)
-        ChatGPT.TabIndex = 0
-        ChatGPT.Text = "Shortcuts.ChatGPT"
-        ChatGPT.UseVisualStyleBackColor = False
         ' 
         ' AI
         ' 
-        AI.AutoSize = True
-        AI.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        AI.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        AI.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        AI.Location = New Point(11, 17)
-        AI.Margin = New Padding(2, 0, 2, 0)
+        AI.Text = "AI"
+        AI.Font = Theme.StrongFont(10.5F)
+        AI.Margin = New Padding(23, 0, 0, 4)
         AI.Name = "AI"
-        AI.Size = New Size(115, 20)
-        AI.TabIndex = 1
-        AI.Text = "Shortcuts..AI"
+        AI.TabIndex = 0
         ' 
-        ' Soundraw
+        ' ChatGPT
         ' 
-        Soundraw.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Soundraw.Cursor = Cursors.Hand
-        Soundraw.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Soundraw.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Soundraw.Location = New Point(640, 9)
-        Soundraw.Margin = New Padding(2)
-        Soundraw.Name = "Soundraw"
-        Soundraw.Size = New Size(135, 36)
-        Soundraw.TabIndex = 4
-        Soundraw.Text = "Shortcuts.Soundraw"
-        Soundraw.UseVisualStyleBackColor = False
-        ' 
-        ' ImageCreator
-        ' 
-        ImageCreator.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        ImageCreator.Cursor = Cursors.Hand
-        ImageCreator.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        ImageCreator.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        ImageCreator.Location = New Point(500, 9)
-        ImageCreator.Margin = New Padding(2)
-        ImageCreator.Name = "ImageCreator"
-        ImageCreator.Size = New Size(135, 36)
-        ImageCreator.TabIndex = 3
-        ImageCreator.Text = "Shortcuts.ImageCreator"
-        ImageCreator.UseVisualStyleBackColor = False
-        ' 
-        ' DALLE
-        ' 
-        DALLE.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        DALLE.Cursor = Cursors.Hand
-        DALLE.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        DALLE.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        DALLE.Location = New Point(360, 9)
-        DALLE.Margin = New Padding(2)
-        DALLE.Name = "DALLE"
-        DALLE.Size = New Size(135, 36)
-        DALLE.TabIndex = 2
-        DALLE.Text = "Shortcuts.DALLE"
-        DALLE.UseVisualStyleBackColor = False
+        ChatGPT.BrandColor = Color.FromArgb(16, 163, 127)
+        ChatGPT.Glyph = ChrW(&HE8BD)
+        ChatGPT.Text = "ChatGPT"
+        ChatGPT.Name = "ChatGPT"
+        ChatGPT.TabIndex = 1
         ' 
         ' Copilot
         ' 
-        Copilot.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Copilot.Cursor = Cursors.Hand
-        Copilot.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Copilot.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Copilot.Location = New Point(220, 9)
-        Copilot.Margin = New Padding(2)
+        Copilot.BrandColor = Color.FromArgb(40, 112, 234)
+        Copilot.Glyph = ChrW(&HE99A)
+        Copilot.Text = "Copilot"
         Copilot.Name = "Copilot"
-        Copilot.Size = New Size(135, 36)
-        Copilot.TabIndex = 1
-        Copilot.Text = "Shortcuts.Copilot"
-        Copilot.UseVisualStyleBackColor = False
+        Copilot.TabIndex = 2
         ' 
-        ' Important
+        ' DALLE
         ' 
-        Important.AutoSize = True
-        Important.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Important.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Important.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Important.Location = New Point(11, 569)
-        Important.Margin = New Padding(2, 0, 2, 0)
-        Important.Name = "Important"
-        Important.Size = New Size(170, 20)
-        Important.TabIndex = 7
-        Important.Text = "Shortcuts.Important"
+        DALLE.BrandColor = Color.FromArgb(65, 41, 145)
+        DALLE.Glyph = ChrW(&HE790)
+        DALLE.Text = "DALL·E"
+        DALLE.Name = "DALLE"
+        DALLE.TabIndex = 3
         ' 
-        ' Spotify
+        ' ImageCreator
         ' 
-        Spotify.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Spotify.Cursor = Cursors.Hand
-        Spotify.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Spotify.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Spotify.Location = New Point(80, 50)
-        Spotify.Margin = New Padding(2)
-        Spotify.Name = "Spotify"
-        Spotify.Size = New Size(135, 36)
-        Spotify.TabIndex = 5
-        Spotify.Text = "Shortcuts.Spotify"
-        Spotify.UseVisualStyleBackColor = False
+        ImageCreator.BrandColor = Color.FromArgb(0, 128, 157)
+        ImageCreator.Glyph = ChrW(&HEB9F)
+        ImageCreator.Text = "Bing Image Creator"
+        ImageCreator.Name = "ImageCreator"
+        ImageCreator.TabIndex = 4
+        ' 
+        ' Soundraw
+        ' 
+        Soundraw.BrandColor = Color.FromArgb(242, 194, 48)
+        Soundraw.Glyph = ChrW(&HE9E9)
+        Soundraw.Text = "Soundraw"
+        Soundraw.Name = "Soundraw"
+        Soundraw.TabIndex = 5
+        ' 
+        ' AITiles
+        ' 
+        AITiles.AutoSize = True
+        AITiles.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        AITiles.Controls.Add(ChatGPT)
+        AITiles.Controls.Add(Copilot)
+        AITiles.Controls.Add(DALLE)
+        AITiles.Controls.Add(ImageCreator)
+        AITiles.Controls.Add(Soundraw)
+        AITiles.Margin = New Padding(0)
+        AITiles.WrapContents = False
+        AITiles.Name = "AITiles"
+        AITiles.TabIndex = 6
+        ' 
+        ' AIGroup
+        ' 
+        AIGroup.AutoSize = True
+        AIGroup.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        AIGroup.ColumnCount = 1
+        AIGroup.ColumnStyles.Add(New ColumnStyle())
+        AIGroup.Controls.Add(AI, 0, 0)
+        AIGroup.Controls.Add(AITiles, 0, 1)
+        AIGroup.RowCount = 2
+        AIGroup.RowStyles.Add(New RowStyle())
+        AIGroup.RowStyles.Add(New RowStyle())
+        AIGroup.Margin = New Padding(0, 0, 24, 14)
+        AIGroup.Name = "AIGroup"
+        AIGroup.TabIndex = 7
         ' 
         ' Music
         ' 
-        Music.AutoSize = True
-        Music.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Music.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Music.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Music.Location = New Point(5, 50)
-        Music.Margin = New Padding(2, 0, 2, 0)
+        Music.Text = "Music"
+        Music.Font = Theme.StrongFont(10.5F)
+        Music.Margin = New Padding(23, 0, 0, 4)
         Music.Name = "Music"
-        Music.Size = New Size(138, 20)
-        Music.TabIndex = 9
-        Music.Text = "Shortcuts.Music"
+        Music.TabIndex = 8
         ' 
-        ' SoundCloud
+        ' Spotify
         ' 
-        SoundCloud.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        SoundCloud.Cursor = Cursors.Hand
-        SoundCloud.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        SoundCloud.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        SoundCloud.Location = New Point(504, 50)
-        SoundCloud.Margin = New Padding(2)
-        SoundCloud.Name = "SoundCloud"
-        SoundCloud.Size = New Size(135, 36)
-        SoundCloud.TabIndex = 8
-        SoundCloud.Text = "Shortcuts.SoundCloud"
-        SoundCloud.UseVisualStyleBackColor = False
-        ' 
-        ' AmazonMusic
-        ' 
-        AmazonMusic.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        AmazonMusic.Cursor = Cursors.Hand
-        AmazonMusic.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        AmazonMusic.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        AmazonMusic.Location = New Point(360, 50)
-        AmazonMusic.Margin = New Padding(2)
-        AmazonMusic.Name = "AmazonMusic"
-        AmazonMusic.Size = New Size(139, 36)
-        AmazonMusic.TabIndex = 7
-        AmazonMusic.Text = "Shortcuts.AmazonMusic"
-        AmazonMusic.UseVisualStyleBackColor = False
+        Spotify.BrandColor = Color.FromArgb(29, 185, 84)
+        Spotify.Logo = "spotify"
+        Spotify.Text = "Spotify"
+        Spotify.Name = "Spotify"
+        Spotify.TabIndex = 9
         ' 
         ' AppleMusic
         ' 
-        AppleMusic.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        AppleMusic.Cursor = Cursors.Hand
-        AppleMusic.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        AppleMusic.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        AppleMusic.Location = New Point(220, 50)
-        AppleMusic.Margin = New Padding(2)
+        AppleMusic.BrandColor = Color.FromArgb(250, 36, 60)
+        AppleMusic.Logo = "applemusic"
+        AppleMusic.Text = "Apple Music"
         AppleMusic.Name = "AppleMusic"
-        AppleMusic.Size = New Size(135, 36)
-        AppleMusic.TabIndex = 6
-        AppleMusic.Text = "Shortcuts.AppleMusic"
-        AppleMusic.UseVisualStyleBackColor = False
+        AppleMusic.TabIndex = 10
+        ' 
+        ' AmazonMusic
+        ' 
+        AmazonMusic.BrandColor = Color.FromArgb(37, 209, 218)
+        AmazonMusic.Glyph = ChrW(&HE7F6)
+        AmazonMusic.Text = "Amazon Music"
+        AmazonMusic.Name = "AmazonMusic"
+        AmazonMusic.TabIndex = 11
+        ' 
+        ' SoundCloud
+        ' 
+        SoundCloud.BrandColor = Color.FromArgb(255, 85, 0)
+        SoundCloud.Logo = "soundcloud"
+        SoundCloud.Text = "SoundCloud"
+        SoundCloud.Name = "SoundCloud"
+        SoundCloud.TabIndex = 12
         ' 
         ' YTMusic
         ' 
-        YTMusic.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        YTMusic.Cursor = Cursors.Hand
-        YTMusic.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        YTMusic.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        YTMusic.Location = New Point(644, 50)
-        YTMusic.Margin = New Padding(2)
+        YTMusic.BrandColor = Color.FromArgb(230, 0, 0)
+        YTMusic.Logo = "youtubemusic"
+        YTMusic.Text = "YouTube Music"
         YTMusic.Name = "YTMusic"
-        YTMusic.Size = New Size(135, 36)
-        YTMusic.TabIndex = 9
-        YTMusic.Text = "Shortcuts.YTMusic"
-        YTMusic.UseVisualStyleBackColor = False
+        YTMusic.TabIndex = 13
+        ' 
+        ' MusicTiles
+        ' 
+        MusicTiles.AutoSize = True
+        MusicTiles.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        MusicTiles.Controls.Add(Spotify)
+        MusicTiles.Controls.Add(AppleMusic)
+        MusicTiles.Controls.Add(AmazonMusic)
+        MusicTiles.Controls.Add(SoundCloud)
+        MusicTiles.Controls.Add(YTMusic)
+        MusicTiles.Margin = New Padding(0)
+        MusicTiles.WrapContents = False
+        MusicTiles.Name = "MusicTiles"
+        MusicTiles.TabIndex = 14
+        ' 
+        ' MusicGroup
+        ' 
+        MusicGroup.AutoSize = True
+        MusicGroup.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        MusicGroup.ColumnCount = 1
+        MusicGroup.ColumnStyles.Add(New ColumnStyle())
+        MusicGroup.Controls.Add(Music, 0, 0)
+        MusicGroup.Controls.Add(MusicTiles, 0, 1)
+        MusicGroup.RowCount = 2
+        MusicGroup.RowStyles.Add(New RowStyle())
+        MusicGroup.RowStyles.Add(New RowStyle())
+        MusicGroup.Margin = New Padding(0, 0, 24, 14)
+        MusicGroup.Name = "MusicGroup"
+        MusicGroup.TabIndex = 15
         ' 
         ' Videos
         ' 
-        Videos.AutoSize = True
-        Videos.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Videos.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Videos.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Videos.Location = New Point(5, 91)
-        Videos.Margin = New Padding(2, 0, 2, 0)
+        Videos.Text = "Videos"
+        Videos.Font = Theme.StrongFont(10.5F)
+        Videos.Margin = New Padding(23, 0, 0, 4)
         Videos.Name = "Videos"
-        Videos.Size = New Size(147, 20)
-        Videos.TabIndex = 14
-        Videos.Text = "Shortcuts.Videos"
-        ' 
-        ' Disney
-        ' 
-        Disney.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Disney.Cursor = Cursors.Hand
-        Disney.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Disney.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Disney.Location = New Point(696, 91)
-        Disney.Margin = New Padding(2)
-        Disney.Name = "Disney"
-        Disney.Size = New Size(135, 36)
-        Disney.TabIndex = 14
-        Disney.Text = "Shortcuts.Disney"
-        Disney.UseVisualStyleBackColor = False
-        ' 
-        ' Netflix
-        ' 
-        Netflix.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Netflix.Cursor = Cursors.Hand
-        Netflix.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Netflix.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Netflix.Location = New Point(220, 91)
-        Netflix.Margin = New Padding(2)
-        Netflix.Name = "Netflix"
-        Netflix.Size = New Size(135, 36)
-        Netflix.TabIndex = 11
-        Netflix.Text = "Shortcuts.Netflix"
-        Netflix.UseVisualStyleBackColor = False
-        ' 
-        ' AmazonPrimeVideo
-        ' 
-        AmazonPrimeVideo.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        AmazonPrimeVideo.Cursor = Cursors.Hand
-        AmazonPrimeVideo.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        AmazonPrimeVideo.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        AmazonPrimeVideo.Location = New Point(360, 91)
-        AmazonPrimeVideo.Margin = New Padding(2)
-        AmazonPrimeVideo.Name = "AmazonPrimeVideo"
-        AmazonPrimeVideo.Size = New Size(192, 36)
-        AmazonPrimeVideo.TabIndex = 12
-        AmazonPrimeVideo.Text = "Shortcuts.AmazonPrimeVideo"
-        AmazonPrimeVideo.UseVisualStyleBackColor = False
-        ' 
-        ' Sky
-        ' 
-        Sky.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Sky.Cursor = Cursors.Hand
-        Sky.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Sky.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Sky.Location = New Point(556, 91)
-        Sky.Margin = New Padding(2)
-        Sky.Name = "Sky"
-        Sky.Size = New Size(135, 36)
-        Sky.TabIndex = 13
-        Sky.Text = "Shortcuts.Sky"
-        Sky.UseVisualStyleBackColor = False
+        Videos.TabIndex = 16
         ' 
         ' YouTube
         ' 
-        YouTube.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        YouTube.Cursor = Cursors.Hand
-        YouTube.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        YouTube.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        YouTube.Location = New Point(80, 91)
-        YouTube.Margin = New Padding(2)
+        YouTube.BrandColor = Color.FromArgb(230, 0, 0)
+        YouTube.Logo = "youtube"
+        YouTube.Text = "YouTube"
         YouTube.Name = "YouTube"
-        YouTube.Size = New Size(135, 36)
-        YouTube.TabIndex = 10
-        YouTube.Text = "Shortcuts.YouTube"
-        YouTube.UseVisualStyleBackColor = False
+        YouTube.TabIndex = 17
+        ' 
+        ' Netflix
+        ' 
+        Netflix.BrandColor = Color.FromArgb(178, 7, 16)
+        Netflix.Logo = "netflix"
+        Netflix.Text = "Netflix"
+        Netflix.Name = "Netflix"
+        Netflix.TabIndex = 18
+        ' 
+        ' AmazonPrimeVideo
+        ' 
+        AmazonPrimeVideo.BrandColor = Color.FromArgb(0, 168, 225)
+        AmazonPrimeVideo.Glyph = ChrW(&HE768)
+        AmazonPrimeVideo.Text = "Amazon Prime Video"
+        AmazonPrimeVideo.Name = "AmazonPrimeVideo"
+        AmazonPrimeVideo.TabIndex = 19
+        ' 
+        ' Sky
+        ' 
+        Sky.BrandColor = Color.FromArgb(0, 114, 201)
+        Sky.Logo = "sky"
+        Sky.Text = "Sky"
+        Sky.Name = "Sky"
+        Sky.TabIndex = 20
+        ' 
+        ' Disney
+        ' 
+        Disney.BrandColor = Color.FromArgb(17, 60, 207)
+        Disney.Glyph = ChrW(&HE8B2)
+        Disney.Text = "Disney+"
+        Disney.Name = "Disney"
+        Disney.TabIndex = 21
+        ' 
+        ' VideosTiles
+        ' 
+        VideosTiles.AutoSize = True
+        VideosTiles.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        VideosTiles.Controls.Add(YouTube)
+        VideosTiles.Controls.Add(Netflix)
+        VideosTiles.Controls.Add(AmazonPrimeVideo)
+        VideosTiles.Controls.Add(Sky)
+        VideosTiles.Controls.Add(Disney)
+        VideosTiles.Margin = New Padding(0)
+        VideosTiles.WrapContents = False
+        VideosTiles.Name = "VideosTiles"
+        VideosTiles.TabIndex = 22
+        ' 
+        ' VideosGroup
+        ' 
+        VideosGroup.AutoSize = True
+        VideosGroup.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        VideosGroup.ColumnCount = 1
+        VideosGroup.ColumnStyles.Add(New ColumnStyle())
+        VideosGroup.Controls.Add(Videos, 0, 0)
+        VideosGroup.Controls.Add(VideosTiles, 0, 1)
+        VideosGroup.RowCount = 2
+        VideosGroup.RowStyles.Add(New RowStyle())
+        VideosGroup.RowStyles.Add(New RowStyle())
+        VideosGroup.Margin = New Padding(0, 0, 24, 14)
+        VideosGroup.Name = "VideosGroup"
+        VideosGroup.TabIndex = 23
         ' 
         ' Cloud
         ' 
-        Cloud.AutoSize = True
-        Cloud.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Cloud.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Cloud.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Cloud.Location = New Point(9, 131)
-        Cloud.Margin = New Padding(2, 0, 2, 0)
+        Cloud.Text = "Cloud"
+        Cloud.Font = Theme.StrongFont(10.5F)
+        Cloud.Margin = New Padding(23, 0, 0, 4)
         Cloud.Name = "Cloud"
-        Cloud.Size = New Size(138, 20)
-        Cloud.TabIndex = 20
-        Cloud.Text = "Shortcuts.Cloud"
+        Cloud.TabIndex = 24
         ' 
         ' iCloud
         ' 
-        iCloud.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        iCloud.Cursor = Cursors.Hand
-        iCloud.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        iCloud.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        iCloud.Location = New Point(80, 131)
-        iCloud.Margin = New Padding(2)
+        iCloud.BrandColor = Color.FromArgb(54, 147, 243)
+        iCloud.Logo = "icloud"
+        iCloud.Text = "iCloud"
         iCloud.Name = "iCloud"
-        iCloud.Size = New Size(135, 36)
-        iCloud.TabIndex = 15
-        iCloud.Text = "Shortcuts.iCloud"
-        iCloud.UseVisualStyleBackColor = False
+        iCloud.TabIndex = 25
         ' 
         ' OneDrive
         ' 
-        OneDrive.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        OneDrive.Cursor = Cursors.Hand
-        OneDrive.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        OneDrive.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        OneDrive.Location = New Point(220, 131)
-        OneDrive.Margin = New Padding(2)
+        OneDrive.BrandColor = Color.FromArgb(3, 100, 184)
+        OneDrive.Glyph = ChrW(&HE8B7)
+        OneDrive.Text = "OneDrive"
         OneDrive.Name = "OneDrive"
-        OneDrive.Size = New Size(135, 36)
-        OneDrive.TabIndex = 16
-        OneDrive.Text = "Shortcuts.OneDrive"
-        OneDrive.UseVisualStyleBackColor = False
+        OneDrive.TabIndex = 26
         ' 
         ' Dropbox
         ' 
-        Dropbox.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Dropbox.Cursor = Cursors.Hand
-        Dropbox.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Dropbox.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Dropbox.Location = New Point(360, 131)
-        Dropbox.Margin = New Padding(2)
+        Dropbox.BrandColor = Color.FromArgb(0, 97, 255)
+        Dropbox.Logo = "dropbox"
+        Dropbox.Text = "Dropbox"
         Dropbox.Name = "Dropbox"
-        Dropbox.Size = New Size(115, 36)
-        Dropbox.TabIndex = 17
-        Dropbox.Text = "Shortcuts.Dropbox"
-        Dropbox.UseVisualStyleBackColor = False
+        Dropbox.TabIndex = 27
         ' 
         ' GoogleDrive
         ' 
-        GoogleDrive.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        GoogleDrive.Cursor = Cursors.Hand
-        GoogleDrive.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        GoogleDrive.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        GoogleDrive.Location = New Point(480, 131)
-        GoogleDrive.Margin = New Padding(2)
+        GoogleDrive.BrandColor = Color.FromArgb(24, 128, 56)
+        GoogleDrive.Logo = "googledrive"
+        GoogleDrive.Text = "Google Drive"
         GoogleDrive.Name = "GoogleDrive"
-        GoogleDrive.Size = New Size(127, 36)
-        GoogleDrive.TabIndex = 18
-        GoogleDrive.Text = "Shortcuts.GoogleDrive"
-        GoogleDrive.UseVisualStyleBackColor = False
+        GoogleDrive.TabIndex = 28
         ' 
-        ' Devices
+        ' CloudTiles
         ' 
-        Devices.AutoSize = True
-        Devices.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Devices.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Devices.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Devices.Location = New Point(9, 486)
-        Devices.Margin = New Padding(2, 0, 2, 0)
-        Devices.Name = "Devices"
-        Devices.Size = New Size(155, 20)
-        Devices.TabIndex = 26
-        Devices.Text = "Shortcuts.Devices"
+        CloudTiles.AutoSize = True
+        CloudTiles.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        CloudTiles.Controls.Add(iCloud)
+        CloudTiles.Controls.Add(OneDrive)
+        CloudTiles.Controls.Add(Dropbox)
+        CloudTiles.Controls.Add(GoogleDrive)
+        CloudTiles.Margin = New Padding(0)
+        CloudTiles.WrapContents = False
+        CloudTiles.Name = "CloudTiles"
+        CloudTiles.TabIndex = 29
         ' 
-        ' Router
+        ' CloudGroup
         ' 
-        Router.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Router.Cursor = Cursors.Hand
-        Router.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Router.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Router.Location = New Point(83, 476)
-        Router.Margin = New Padding(2)
-        Router.Name = "Router"
-        Router.Size = New Size(115, 36)
-        Router.TabIndex = 26
-        Router.Text = "Shortcuts.Router"
-        Router.UseVisualStyleBackColor = False
-        ' 
-        ' NAS
-        ' 
-        NAS.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        NAS.Cursor = Cursors.Hand
-        NAS.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        NAS.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        NAS.Location = New Point(202, 476)
-        NAS.Margin = New Padding(2)
-        NAS.Name = "NAS"
-        NAS.Size = New Size(115, 36)
-        NAS.TabIndex = 27
-        NAS.Text = "Shortcuts.NAS"
-        NAS.UseVisualStyleBackColor = False
-        ' 
-        ' ManualConnection
-        ' 
-        ManualConnection.AutoSize = True
-        ManualConnection.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        ManualConnection.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        ManualConnection.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        ManualConnection.Location = New Point(5, 619)
-        ManualConnection.Name = "ManualConnection"
-        ManualConnection.Size = New Size(241, 20)
-        ManualConnection.TabIndex = 39
-        ManualConnection.Text = "Shortcuts.ManuelConnection"
-        ' 
-        ' TelekomSpeedport
-        ' 
-        TelekomSpeedport.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        TelekomSpeedport.Cursor = Cursors.Hand
-        TelekomSpeedport.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        TelekomSpeedport.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        TelekomSpeedport.Location = New Point(12, 249)
-        TelekomSpeedport.Name = "TelekomSpeedport"
-        TelekomSpeedport.Size = New Size(230, 34)
-        TelekomSpeedport.TabIndex = 38
-        TelekomSpeedport.Text = "Telekom"
-        TelekomSpeedport.UseVisualStyleBackColor = False
-        ' 
-        ' Vodafone
-        ' 
-        Vodafone.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Vodafone.Cursor = Cursors.Hand
-        Vodafone.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Vodafone.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Vodafone.Location = New Point(248, 249)
-        Vodafone.Name = "Vodafone"
-        Vodafone.Size = New Size(230, 34)
-        Vodafone.TabIndex = 37
-        Vodafone.Text = "Vodafone"
-        Vodafone.UseVisualStyleBackColor = False
-        ' 
-        ' FRITZBox
-        ' 
-        FRITZBox.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        FRITZBox.Cursor = Cursors.Hand
-        FRITZBox.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        FRITZBox.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        FRITZBox.Location = New Point(130, 169)
-        FRITZBox.Name = "FRITZBox"
-        FRITZBox.Size = New Size(112, 34)
-        FRITZBox.TabIndex = 35
-        FRITZBox.Text = "FRITZ!Box"
-        FRITZBox.UseVisualStyleBackColor = False
-        ' 
-        ' tplink
-        ' 
-        tplink.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        tplink.Cursor = Cursors.Hand
-        tplink.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        tplink.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        tplink.Location = New Point(366, 169)
-        tplink.Name = "tplink"
-        tplink.Size = New Size(112, 34)
-        tplink.TabIndex = 34
-        tplink.Text = "tp-link"
-        tplink.UseVisualStyleBackColor = False
-        ' 
-        ' Cisco
-        ' 
-        Cisco.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Cisco.Cursor = Cursors.Hand
-        Cisco.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Cisco.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Cisco.Location = New Point(12, 209)
-        Cisco.Name = "Cisco"
-        Cisco.Size = New Size(230, 34)
-        Cisco.TabIndex = 33
-        Cisco.Text = "Cisco"
-        Cisco.UseVisualStyleBackColor = False
-        ' 
-        ' DLink
-        ' 
-        DLink.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        DLink.Cursor = Cursors.Hand
-        DLink.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        DLink.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        DLink.Location = New Point(248, 209)
-        DLink.Name = "DLink"
-        DLink.Size = New Size(230, 34)
-        DLink.TabIndex = 32
-        DLink.Text = "D-Link"
-        DLink.UseVisualStyleBackColor = False
-        ' 
-        ' ASUS
-        ' 
-        ASUS.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        ASUS.Cursor = Cursors.Hand
-        ASUS.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        ASUS.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        ASUS.Location = New Point(12, 169)
-        ASUS.Name = "ASUS"
-        ASUS.Size = New Size(112, 34)
-        ASUS.TabIndex = 30
-        ASUS.Text = "ASUS"
-        ASUS.UseVisualStyleBackColor = False
-        ' 
-        ' RouterQuestion
-        ' 
-        RouterQuestion.AutoSize = True
-        RouterQuestion.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        RouterQuestion.Font = New Font("Microsoft Sans Serif", 20F, FontStyle.Bold)
-        RouterQuestion.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        RouterQuestion.Location = New Point(13, 9)
-        RouterQuestion.Name = "RouterQuestion"
-        RouterQuestion.Size = New Size(505, 46)
-        RouterQuestion.TabIndex = 29
-        RouterQuestion.Text = "Shortcuts.RouterQuestion"
-        ' 
-        ' Synology
-        ' 
-        Synology.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Synology.Cursor = Cursors.Hand
-        Synology.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Synology.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Synology.Location = New Point(248, 169)
-        Synology.Name = "Synology"
-        Synology.Size = New Size(112, 34)
-        Synology.TabIndex = 41
-        Synology.Text = "Synology"
-        Synology.UseVisualStyleBackColor = False
+        CloudGroup.AutoSize = True
+        CloudGroup.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        CloudGroup.ColumnCount = 1
+        CloudGroup.ColumnStyles.Add(New ColumnStyle())
+        CloudGroup.Controls.Add(Cloud, 0, 0)
+        CloudGroup.Controls.Add(CloudTiles, 0, 1)
+        CloudGroup.RowCount = 2
+        CloudGroup.RowStyles.Add(New RowStyle())
+        CloudGroup.RowStyles.Add(New RowStyle())
+        CloudGroup.Margin = New Padding(0, 0, 24, 14)
+        CloudGroup.Name = "CloudGroup"
+        CloudGroup.TabIndex = 30
         ' 
         ' Chats
         ' 
-        Chats.AutoSize = True
-        Chats.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Chats.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Chats.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Chats.Location = New Point(9, 169)
+        Chats.Text = "Chats"
+        Chats.Font = Theme.StrongFont(10.5F)
+        Chats.Margin = New Padding(23, 0, 0, 4)
         Chats.Name = "Chats"
-        Chats.Size = New Size(139, 20)
-        Chats.TabIndex = 42
-        Chats.Text = "Shortcuts.Chats"
+        Chats.TabIndex = 31
         ' 
         ' Discord
         ' 
-        Discord.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Discord.Cursor = Cursors.Hand
-        Discord.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Discord.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Discord.Location = New Point(80, 172)
+        Discord.BrandColor = Color.FromArgb(88, 101, 242)
+        Discord.Logo = "discord"
+        Discord.Text = "Discord"
         Discord.Name = "Discord"
-        Discord.Size = New Size(135, 34)
-        Discord.TabIndex = 19
-        Discord.Text = "Shortcuts.Discord"
-        Discord.UseVisualStyleBackColor = False
-        ' 
-        ' Snapchat
-        ' 
-        Snapchat.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Snapchat.Cursor = Cursors.Hand
-        Snapchat.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Snapchat.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Snapchat.Location = New Point(360, 172)
-        Snapchat.Name = "Snapchat"
-        Snapchat.Size = New Size(135, 34)
-        Snapchat.TabIndex = 21
-        Snapchat.Text = "Shortcuts.Snapchat"
-        Snapchat.UseVisualStyleBackColor = False
+        Discord.TabIndex = 32
         ' 
         ' Teams
         ' 
-        Teams.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Teams.Cursor = Cursors.Hand
-        Teams.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Teams.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Teams.Location = New Point(219, 172)
+        Teams.BrandColor = Color.FromArgb(98, 100, 167)
+        Teams.Glyph = ChrW(&HE716)
+        Teams.Text = "Teams"
         Teams.Name = "Teams"
-        Teams.Size = New Size(135, 34)
-        Teams.TabIndex = 20
-        Teams.Text = "Shortcuts.Teams"
-        Teams.UseVisualStyleBackColor = False
+        Teams.TabIndex = 33
+        ' 
+        ' Snapchat
+        ' 
+        Snapchat.BrandColor = Color.FromArgb(255, 252, 0)
+        Snapchat.Logo = "snapchat"
+        Snapchat.Text = "Snapchat"
+        Snapchat.Name = "Snapchat"
+        Snapchat.TabIndex = 34
         ' 
         ' WhatsApp
         ' 
-        WhatsApp.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        WhatsApp.Cursor = Cursors.Hand
-        WhatsApp.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        WhatsApp.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        WhatsApp.Location = New Point(500, 172)
+        WhatsApp.BrandColor = Color.FromArgb(37, 211, 102)
+        WhatsApp.Logo = "whatsapp"
+        WhatsApp.Text = "WhatsApp"
         WhatsApp.Name = "WhatsApp"
-        WhatsApp.Size = New Size(135, 34)
-        WhatsApp.TabIndex = 22
-        WhatsApp.Text = "Shortcuts.WhatsApp"
-        WhatsApp.UseVisualStyleBackColor = False
+        WhatsApp.TabIndex = 35
+        ' 
+        ' ChatsTiles
+        ' 
+        ChatsTiles.AutoSize = True
+        ChatsTiles.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        ChatsTiles.Controls.Add(Discord)
+        ChatsTiles.Controls.Add(Teams)
+        ChatsTiles.Controls.Add(Snapchat)
+        ChatsTiles.Controls.Add(WhatsApp)
+        ChatsTiles.Margin = New Padding(0)
+        ChatsTiles.WrapContents = False
+        ChatsTiles.Name = "ChatsTiles"
+        ChatsTiles.TabIndex = 36
+        ' 
+        ' ChatsGroup
+        ' 
+        ChatsGroup.AutoSize = True
+        ChatsGroup.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        ChatsGroup.ColumnCount = 1
+        ChatsGroup.ColumnStyles.Add(New ColumnStyle())
+        ChatsGroup.Controls.Add(Chats, 0, 0)
+        ChatsGroup.Controls.Add(ChatsTiles, 0, 1)
+        ChatsGroup.RowCount = 2
+        ChatsGroup.RowStyles.Add(New RowStyle())
+        ChatsGroup.RowStyles.Add(New RowStyle())
+        ChatsGroup.Margin = New Padding(0, 0, 24, 14)
+        ChatsGroup.Name = "ChatsGroup"
+        ChatsGroup.TabIndex = 37
         ' 
         ' Fitness
         ' 
-        Fitness.AutoSize = True
-        Fitness.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Fitness.Font = New Font("Microsoft Sans Serif", 9F, FontStyle.Bold)
-        Fitness.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Fitness.Location = New Point(13, 209)
+        Fitness.Text = "Fitness"
+        Fitness.Font = Theme.StrongFont(10.5F)
+        Fitness.Margin = New Padding(23, 0, 0, 4)
         Fitness.Name = "Fitness"
-        Fitness.Size = New Size(166, 22)
-        Fitness.TabIndex = 47
-        Fitness.Text = "Shortcuts.Fitness"
+        Fitness.TabIndex = 38
         ' 
         ' GarminConnect
         ' 
-        GarminConnect.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        GarminConnect.Cursor = Cursors.Hand
-        GarminConnect.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        GarminConnect.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        GarminConnect.Location = New Point(94, 209)
-        GarminConnect.Name = "GarminConnect"
-        GarminConnect.Size = New Size(156, 34)
-        GarminConnect.TabIndex = 23
+        GarminConnect.BrandColor = Color.FromArgb(0, 124, 195)
+        GarminConnect.Logo = "garmin"
         GarminConnect.Text = "Garmin Connect"
-        GarminConnect.UseVisualStyleBackColor = False
+        GarminConnect.Name = "GarminConnect"
+        GarminConnect.TabIndex = 39
         ' 
         ' PolarFlow
         ' 
-        PolarFlow.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        PolarFlow.Cursor = Cursors.Hand
-        PolarFlow.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        PolarFlow.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        PolarFlow.Location = New Point(256, 209)
-        PolarFlow.Name = "PolarFlow"
-        PolarFlow.Size = New Size(112, 34)
-        PolarFlow.TabIndex = 24
+        PolarFlow.BrandColor = Color.FromArgb(209, 0, 39)
+        PolarFlow.Glyph = ChrW(&HE95E)
         PolarFlow.Text = "Polar Flow"
-        PolarFlow.UseVisualStyleBackColor = False
+        PolarFlow.Name = "PolarFlow"
+        PolarFlow.TabIndex = 40
         ' 
         ' Strava
         ' 
-        Strava.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        Strava.Cursor = Cursors.Hand
-        Strava.Font = New Font("Microsoft Sans Serif", 8F, FontStyle.Bold)
-        Strava.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Strava.Location = New Point(374, 209)
-        Strava.Name = "Strava"
-        Strava.Size = New Size(112, 34)
-        Strava.TabIndex = 25
+        Strava.BrandColor = Color.FromArgb(252, 76, 2)
+        Strava.Logo = "strava"
         Strava.Text = "Strava"
-        Strava.UseVisualStyleBackColor = False
+        Strava.Name = "Strava"
+        Strava.TabIndex = 41
+        ' 
+        ' FitnessTiles
+        ' 
+        FitnessTiles.AutoSize = True
+        FitnessTiles.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        FitnessTiles.Controls.Add(GarminConnect)
+        FitnessTiles.Controls.Add(PolarFlow)
+        FitnessTiles.Controls.Add(Strava)
+        FitnessTiles.Margin = New Padding(0)
+        FitnessTiles.WrapContents = False
+        FitnessTiles.Name = "FitnessTiles"
+        FitnessTiles.TabIndex = 42
+        ' 
+        ' FitnessGroup
+        ' 
+        FitnessGroup.AutoSize = True
+        FitnessGroup.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        FitnessGroup.ColumnCount = 1
+        FitnessGroup.ColumnStyles.Add(New ColumnStyle())
+        FitnessGroup.Controls.Add(Fitness, 0, 0)
+        FitnessGroup.Controls.Add(FitnessTiles, 0, 1)
+        FitnessGroup.RowCount = 2
+        FitnessGroup.RowStyles.Add(New RowStyle())
+        FitnessGroup.RowStyles.Add(New RowStyle())
+        FitnessGroup.Margin = New Padding(0, 0, 24, 14)
+        FitnessGroup.Name = "FitnessGroup"
+        FitnessGroup.TabIndex = 43
+        ' 
+        ' Devices
+        ' 
+        Devices.Text = "Devices"
+        Devices.Font = Theme.StrongFont(10.5F)
+        Devices.Margin = New Padding(23, 0, 0, 4)
+        Devices.Name = "Devices"
+        Devices.TabIndex = 44
+        ' 
+        ' Router
+        ' 
+        Router.BrandColor = Color.FromArgb(15, 76, 104)
+        Router.Glyph = ChrW(&HE968)
+        Router.Text = "Router"
+        Router.Name = "Router"
+        Router.TabIndex = 45
+        ' 
+        ' NAS
+        ' 
+        NAS.BrandColor = Color.FromArgb(15, 76, 104)
+        NAS.Glyph = ChrW(&HEDA2)
+        NAS.Text = "NAS"
+        NAS.Name = "NAS"
+        NAS.TabIndex = 46
+        ' 
+        ' DevicesTiles
+        ' 
+        DevicesTiles.AutoSize = True
+        DevicesTiles.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        DevicesTiles.Controls.Add(Router)
+        DevicesTiles.Controls.Add(NAS)
+        DevicesTiles.Margin = New Padding(0)
+        DevicesTiles.WrapContents = False
+        DevicesTiles.Name = "DevicesTiles"
+        DevicesTiles.TabIndex = 47
+        ' 
+        ' DevicesGroup
+        ' 
+        DevicesGroup.AutoSize = True
+        DevicesGroup.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        DevicesGroup.ColumnCount = 1
+        DevicesGroup.ColumnStyles.Add(New ColumnStyle())
+        DevicesGroup.Controls.Add(Devices, 0, 0)
+        DevicesGroup.Controls.Add(DevicesTiles, 0, 1)
+        DevicesGroup.RowCount = 2
+        DevicesGroup.RowStyles.Add(New RowStyle())
+        DevicesGroup.RowStyles.Add(New RowStyle())
+        DevicesGroup.Margin = New Padding(0, 0, 24, 14)
+        DevicesGroup.Name = "DevicesGroup"
+        DevicesGroup.TabIndex = 48
+        ' 
+        ' Important
+        ' 
+        Important.Anchor = AnchorStyles.Left Or AnchorStyles.Bottom
+        Important.Margin = New Padding(23, 0, 0, 22)
+        Important.MaximumSize = New Size(420, 0)
+        Important.Text = "Shortcuts.Important"
+        Important.Name = "Important"
+        Important.TabIndex = 49
+        ' 
+        ' ServicesPanel
+        ' 
+        ServicesPanel.AutoSize = True
+        ServicesPanel.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        ServicesPanel.ColumnCount = 2
+        ServicesPanel.ColumnStyles.Add(New ColumnStyle())
+        ServicesPanel.ColumnStyles.Add(New ColumnStyle())
+        ServicesPanel.Controls.Add(AIGroup, 0, 0)
+        ServicesPanel.Controls.Add(VideosGroup, 0, 1)
+        ServicesPanel.Controls.Add(ChatsGroup, 0, 2)
+        ServicesPanel.Controls.Add(DevicesGroup, 0, 3)
+        ServicesPanel.Controls.Add(MusicGroup, 1, 0)
+        ServicesPanel.Controls.Add(CloudGroup, 1, 1)
+        ServicesPanel.Controls.Add(FitnessGroup, 1, 2)
+        ServicesPanel.Controls.Add(Important, 1, 3)
+        ServicesPanel.RowCount = 4
+        ServicesPanel.RowStyles.Add(New RowStyle())
+        ServicesPanel.RowStyles.Add(New RowStyle())
+        ServicesPanel.RowStyles.Add(New RowStyle())
+        ServicesPanel.RowStyles.Add(New RowStyle())
+        ServicesPanel.Margin = New Padding(0)
+        ServicesPanel.Name = "ServicesPanel"
+        ServicesPanel.TabIndex = 50
+        ' 
+        ' BackToServices
+        ' 
+        BackToServices.Glyph = ChrW(&HE72B)
+        BackToServices.Margin = New Padding(15, 0, 6, 12)
+        BackToServices.Name = "BackToServices"
+        BackToServices.TabIndex = 51
+        ' 
+        ' RouterQuestion
+        ' 
+        RouterQuestion.Anchor = AnchorStyles.Left
+        RouterQuestion.Font = Theme.StrongFont(12)
+        RouterQuestion.Margin = New Padding(0, 0, 0, 12)
+        RouterQuestion.Text = "Which router do you use?"
+        RouterQuestion.Name = "RouterQuestion"
+        RouterQuestion.TabIndex = 52
+        ' 
+        ' RouterHeader
+        ' 
+        RouterHeader.AutoSize = True
+        RouterHeader.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        RouterHeader.Controls.Add(BackToServices)
+        RouterHeader.Controls.Add(RouterQuestion)
+        RouterHeader.Margin = New Padding(0)
+        RouterHeader.WrapContents = False
+        RouterHeader.Name = "RouterHeader"
+        RouterHeader.TabIndex = 53
+        ' 
+        ' ASUS
+        ' 
+        ASUS.BrandColor = Color.FromArgb(0, 83, 155)
+        ASUS.Logo = "asus"
+        ASUS.Text = "ASUS"
+        ASUS.Name = "ASUS"
+        ASUS.TabIndex = 54
+        ' 
+        ' FRITZBox
+        ' 
+        FRITZBox.BrandColor = Color.FromArgb(226, 0, 26)
+        FRITZBox.Logo = "fritz"
+        FRITZBox.Text = "FRITZ!Box"
+        FRITZBox.Name = "FRITZBox"
+        FRITZBox.TabIndex = 55
+        ' 
+        ' Synology
+        ' 
+        Synology.BrandColor = Color.FromArgb(60, 70, 80)
+        Synology.Logo = "synology"
+        Synology.Text = "Synology"
+        Synology.Name = "Synology"
+        Synology.TabIndex = 56
+        ' 
+        ' tplink
+        ' 
+        tplink.BrandColor = Color.FromArgb(74, 203, 214)
+        tplink.Logo = "tplink"
+        tplink.Text = "tp-link"
+        tplink.Name = "tplink"
+        tplink.TabIndex = 57
+        ' 
+        ' Cisco
+        ' 
+        Cisco.BrandColor = Color.FromArgb(27, 160, 215)
+        Cisco.Logo = "cisco"
+        Cisco.Text = "Cisco"
+        Cisco.Name = "Cisco"
+        Cisco.TabIndex = 58
+        ' 
+        ' DLink
+        ' 
+        DLink.BrandColor = Color.FromArgb(10, 122, 143)
+        DLink.Glyph = ChrW(&HE968)
+        DLink.Text = "D-Link"
+        DLink.Name = "DLink"
+        DLink.TabIndex = 59
+        ' 
+        ' TelekomSpeedport
+        ' 
+        TelekomSpeedport.BrandColor = Color.FromArgb(226, 0, 116)
+        TelekomSpeedport.Logo = "deutschetelekom"
+        TelekomSpeedport.Text = "Telekom Speedport"
+        TelekomSpeedport.Name = "TelekomSpeedport"
+        TelekomSpeedport.TabIndex = 60
+        ' 
+        ' Vodafone
+        ' 
+        Vodafone.BrandColor = Color.FromArgb(230, 0, 0)
+        Vodafone.Logo = "vodafone"
+        Vodafone.Text = "Vodafone"
+        Vodafone.Name = "Vodafone"
+        Vodafone.TabIndex = 61
+        ' 
+        ' RouterTiles
+        ' 
+        RouterTiles.AutoSize = True
+        RouterTiles.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        RouterTiles.ColumnCount = 4
+        RouterTiles.ColumnStyles.Add(New ColumnStyle())
+        RouterTiles.ColumnStyles.Add(New ColumnStyle())
+        RouterTiles.ColumnStyles.Add(New ColumnStyle())
+        RouterTiles.ColumnStyles.Add(New ColumnStyle())
+        RouterTiles.Controls.Add(ASUS, 0, 0)
+        RouterTiles.Controls.Add(FRITZBox, 1, 0)
+        RouterTiles.Controls.Add(Synology, 2, 0)
+        RouterTiles.Controls.Add(tplink, 3, 0)
+        RouterTiles.Controls.Add(Cisco, 0, 1)
+        RouterTiles.Controls.Add(DLink, 1, 1)
+        RouterTiles.Controls.Add(TelekomSpeedport, 2, 1)
+        RouterTiles.Controls.Add(Vodafone, 3, 1)
+        RouterTiles.RowCount = 2
+        RouterTiles.RowStyles.Add(New RowStyle())
+        RouterTiles.RowStyles.Add(New RowStyle())
+        RouterTiles.Margin = New Padding(0)
+        RouterTiles.Name = "RouterTiles"
+        RouterTiles.TabIndex = 62
+        ' 
+        ' ManualConnection
+        ' 
+        ManualConnection.Margin = New Padding(23, 18, 0, 8)
+        ManualConnection.Text = "Enter IP address instead"
+        ManualConnection.Name = "ManualConnection"
+        ManualConnection.TabIndex = 63
+        ' 
+        ' RouterPanel
+        ' 
+        RouterPanel.AutoSize = True
+        RouterPanel.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        RouterPanel.ColumnCount = 1
+        RouterPanel.ColumnStyles.Add(New ColumnStyle())
+        RouterPanel.Controls.Add(RouterHeader, 0, 0)
+        RouterPanel.Controls.Add(RouterTiles, 0, 1)
+        RouterPanel.Controls.Add(ManualConnection, 0, 2)
+        RouterPanel.RowCount = 3
+        RouterPanel.RowStyles.Add(New RowStyle())
+        RouterPanel.RowStyles.Add(New RowStyle())
+        RouterPanel.RowStyles.Add(New RowStyle())
+        RouterPanel.Margin = New Padding(0)
+        RouterPanel.Visible = False
+        RouterPanel.Name = "RouterPanel"
+        RouterPanel.TabIndex = 64
+        ' 
+        ' Root
+        ' 
+        Root.AutoSize = True
+        Root.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Root.ColumnCount = 1
+        Root.ColumnStyles.Add(New ColumnStyle())
+        Root.Controls.Add(ServicesPanel, 0, 0)
+        Root.Controls.Add(RouterPanel, 0, 1)
+        Root.RowCount = 2
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.Location = New Point(0, 64)
+        Root.Padding = New Padding(5, 4, 10, 14)
+        Root.Name = "Root"
+        Root.TabIndex = 65
         ' 
         ' Launcher
         ' 
-        AutoScaleDimensions = New SizeF(10F, 25F)
-        AutoScaleMode = AutoScaleMode.Font
-        BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        ClientSize = New Size(1333, 648)
-        Controls.Add(Strava)
-        Controls.Add(PolarFlow)
-        Controls.Add(GarminConnect)
-        Controls.Add(Fitness)
-        Controls.Add(WhatsApp)
-        Controls.Add(Teams)
-        Controls.Add(Snapchat)
-        Controls.Add(Discord)
-        Controls.Add(Chats)
-        Controls.Add(Synology)
-        Controls.Add(ManualConnection)
-        Controls.Add(TelekomSpeedport)
-        Controls.Add(Vodafone)
-        Controls.Add(FRITZBox)
-        Controls.Add(tplink)
-        Controls.Add(Cisco)
-        Controls.Add(DLink)
-        Controls.Add(ASUS)
-        Controls.Add(RouterQuestion)
-        Controls.Add(NAS)
-        Controls.Add(Router)
-        Controls.Add(Devices)
-        Controls.Add(GoogleDrive)
-        Controls.Add(Dropbox)
-        Controls.Add(OneDrive)
-        Controls.Add(iCloud)
-        Controls.Add(Cloud)
-        Controls.Add(Disney)
-        Controls.Add(Netflix)
-        Controls.Add(AmazonPrimeVideo)
-        Controls.Add(Sky)
-        Controls.Add(YouTube)
-        Controls.Add(Videos)
-        Controls.Add(YTMusic)
-        Controls.Add(AppleMusic)
-        Controls.Add(AmazonMusic)
-        Controls.Add(SoundCloud)
-        Controls.Add(Music)
-        Controls.Add(Spotify)
-        Controls.Add(Important)
-        Controls.Add(Copilot)
-        Controls.Add(DALLE)
-        Controls.Add(ImageCreator)
-        Controls.Add(Soundraw)
-        Controls.Add(AI)
-        Controls.Add(ChatGPT)
-        ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        KeyPreview = True
-        Margin = New Padding(2)
-        MaximizeBox = False
+        AutoScaleDimensions = New SizeF(96F, 96F)
+        AutoScaleMode = AutoScaleMode.Dpi
+        AutoSize = True
+        AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Controls.Add(Root)
+        ShowTitle = True
         Name = "Launcher"
-        StartPosition = FormStartPosition.CenterParent
-        Text = "WebConnect.Shortcuts"
+        Text = "Shortcuts"
+        Root.ResumeLayout(False)
+        Root.PerformLayout()
+        RouterPanel.ResumeLayout(False)
+        RouterPanel.PerformLayout()
+        RouterTiles.ResumeLayout(False)
+        RouterTiles.PerformLayout()
+        RouterHeader.ResumeLayout(False)
+        RouterHeader.PerformLayout()
+        ServicesPanel.ResumeLayout(False)
+        ServicesPanel.PerformLayout()
+        DevicesGroup.ResumeLayout(False)
+        DevicesGroup.PerformLayout()
+        DevicesTiles.ResumeLayout(False)
+        DevicesTiles.PerformLayout()
+        FitnessGroup.ResumeLayout(False)
+        FitnessGroup.PerformLayout()
+        FitnessTiles.ResumeLayout(False)
+        FitnessTiles.PerformLayout()
+        ChatsGroup.ResumeLayout(False)
+        ChatsGroup.PerformLayout()
+        ChatsTiles.ResumeLayout(False)
+        ChatsTiles.PerformLayout()
+        CloudGroup.ResumeLayout(False)
+        CloudGroup.PerformLayout()
+        CloudTiles.ResumeLayout(False)
+        CloudTiles.PerformLayout()
+        VideosGroup.ResumeLayout(False)
+        VideosGroup.PerformLayout()
+        VideosTiles.ResumeLayout(False)
+        VideosTiles.PerformLayout()
+        MusicGroup.ResumeLayout(False)
+        MusicGroup.PerformLayout()
+        MusicTiles.ResumeLayout(False)
+        MusicTiles.PerformLayout()
+        AIGroup.ResumeLayout(False)
+        AIGroup.PerformLayout()
+        AITiles.ResumeLayout(False)
+        AITiles.PerformLayout()
         ResumeLayout(False)
         PerformLayout()
     End Sub
 
-    Friend WithEvents ChatGPT As Button
-    Friend WithEvents AI As Label
-    Friend WithEvents iCloud As Button
-    Friend WithEvents OneDrive As Button
-    Friend WithEvents DALLE As Button
-    Friend WithEvents Copilot As Button
-    Friend WithEvents Important As Label
-    Friend WithEvents Soundraw As Button
-    Friend WithEvents ImageCreator As Button
-    Friend WithEvents Spotify As Button
-    Friend WithEvents Music As Label
-    Friend WithEvents SoundCloud As Button
-    Friend WithEvents AmazonMusic As Button
-    Friend WithEvents AppleMusic As Button
-    Friend WithEvents YTMusic As Button
-    Friend WithEvents Videos As Label
-    Friend WithEvents Disney As Button
-    Friend WithEvents Netflix As Button
-    Friend WithEvents AmazonPrimeVideo As Button
-    Friend WithEvents Sky As Button
-    Friend WithEvents YouTube As Button
-    Friend WithEvents Cloud As Label
-    Friend WithEvents Synology As Button
-    Friend WithEvents Dropbox As Button
-    Friend WithEvents GoogleDrive As Button
-    Friend WithEvents Devices As Label
-    Friend WithEvents Router As Button
-    Friend WithEvents NAS As Button
-    Friend WithEvents ManualConnection As Label
-    Friend WithEvents TelekomSpeedport As Button
-    Friend WithEvents Vodafone As Button
-    Friend WithEvents FRITZBox As Button
-    Friend WithEvents tplink As Button
-    Friend WithEvents Cisco As Button
-    Friend WithEvents DLink As Button
-    Friend WithEvents ASUS As Button
-    Friend WithEvents RouterQuestion As Label
-    Friend WithEvents Chats As Label
-    Friend WithEvents Discord As Button
-    Friend WithEvents Snapchat As Button
-    Friend WithEvents Teams As Button
-    Friend WithEvents WhatsApp As Button
-    Friend WithEvents Fitness As Label
-    Friend WithEvents GarminConnect As Button
-    Friend WithEvents PolarFlow As Button
-    Friend WithEvents Strava As Button
+    Friend WithEvents AI As BodyLabel
+    Friend WithEvents ChatGPT As AppTile
+    Friend WithEvents Copilot As AppTile
+    Friend WithEvents DALLE As AppTile
+    Friend WithEvents ImageCreator As AppTile
+    Friend WithEvents Soundraw As AppTile
+    Friend WithEvents AITiles As FlowLayoutPanel
+    Friend WithEvents AIGroup As TableLayoutPanel
+    Friend WithEvents Music As BodyLabel
+    Friend WithEvents Spotify As AppTile
+    Friend WithEvents AppleMusic As AppTile
+    Friend WithEvents AmazonMusic As AppTile
+    Friend WithEvents SoundCloud As AppTile
+    Friend WithEvents YTMusic As AppTile
+    Friend WithEvents MusicTiles As FlowLayoutPanel
+    Friend WithEvents MusicGroup As TableLayoutPanel
+    Friend WithEvents Videos As BodyLabel
+    Friend WithEvents YouTube As AppTile
+    Friend WithEvents Netflix As AppTile
+    Friend WithEvents AmazonPrimeVideo As AppTile
+    Friend WithEvents Sky As AppTile
+    Friend WithEvents Disney As AppTile
+    Friend WithEvents VideosTiles As FlowLayoutPanel
+    Friend WithEvents VideosGroup As TableLayoutPanel
+    Friend WithEvents Cloud As BodyLabel
+    Friend WithEvents iCloud As AppTile
+    Friend WithEvents OneDrive As AppTile
+    Friend WithEvents Dropbox As AppTile
+    Friend WithEvents GoogleDrive As AppTile
+    Friend WithEvents CloudTiles As FlowLayoutPanel
+    Friend WithEvents CloudGroup As TableLayoutPanel
+    Friend WithEvents Chats As BodyLabel
+    Friend WithEvents Discord As AppTile
+    Friend WithEvents Teams As AppTile
+    Friend WithEvents Snapchat As AppTile
+    Friend WithEvents WhatsApp As AppTile
+    Friend WithEvents ChatsTiles As FlowLayoutPanel
+    Friend WithEvents ChatsGroup As TableLayoutPanel
+    Friend WithEvents Fitness As BodyLabel
+    Friend WithEvents GarminConnect As AppTile
+    Friend WithEvents PolarFlow As AppTile
+    Friend WithEvents Strava As AppTile
+    Friend WithEvents FitnessTiles As FlowLayoutPanel
+    Friend WithEvents FitnessGroup As TableLayoutPanel
+    Friend WithEvents Devices As BodyLabel
+    Friend WithEvents Router As AppTile
+    Friend WithEvents NAS As AppTile
+    Friend WithEvents DevicesTiles As FlowLayoutPanel
+    Friend WithEvents DevicesGroup As TableLayoutPanel
+    Friend WithEvents Important As NoteLabel
+    Friend WithEvents ServicesPanel As TableLayoutPanel
+    Friend WithEvents BackToServices As IconButton
+    Friend WithEvents RouterQuestion As HeadingLabel
+    Friend WithEvents RouterHeader As FlowLayoutPanel
+    Friend WithEvents ASUS As AppTile
+    Friend WithEvents FRITZBox As AppTile
+    Friend WithEvents Synology As AppTile
+    Friend WithEvents tplink As AppTile
+    Friend WithEvents Cisco As AppTile
+    Friend WithEvents DLink As AppTile
+    Friend WithEvents TelekomSpeedport As AppTile
+    Friend WithEvents Vodafone As AppTile
+    Friend WithEvents RouterTiles As TableLayoutPanel
+    Friend WithEvents ManualConnection As ActionButton
+    Friend WithEvents RouterPanel As TableLayoutPanel
+    Friend WithEvents Root As TableLayoutPanel
 End Class

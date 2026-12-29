@@ -7,7 +7,6 @@ Public Class Launcher
 
         End If
     End Sub
-    Private moveTimer As Timer
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ChatGPT.Click
         Form1.AddNewTab("https://chat.openai.com/")
@@ -87,64 +86,23 @@ Public Class Launcher
 
 
 
+    'Zwischen den Diensten und der Routerauswahl wechseln
+    Private Sub ShowRouters(visible As Boolean)
+        SuspendLayout()
+        ServicesPanel.Visible = Not visible
+        Important.Visible = Not visible
+        RouterPanel.Visible = visible
+        ResumeLayout(True)
+    End Sub
+
     Private Sub Router_Click_1(sender As Object, e As EventArgs) Handles Router.Click
-        moveTimer = New Timer()
-        moveTimer.Interval = 1
-        moveTimer.Start()
-        Dim stopTimer As New Timer()
-        stopTimer.Interval = 500
+        ShowRouters(True)
+        ASUS.Select()
+    End Sub
 
-
-        RouterQuestion.Show()
-        ASUS.Show()
-        FRITZBox.Show()
-        Synology.Show()
-        tplink.Show()
-        Cisco.Show()
-        DLink.Show()
-        TelekomSpeedport.Show()
-        Vodafone.Show()
-        ManualConnection.Show()
-        AI.Hide()
-        ChatGPT.Hide()
-        DALLE.Hide()
-        ImageCreator.Hide()
-        Soundraw.Hide()
-        Music.Hide()
-        Spotify.Hide()
-        AmazonMusic.Hide()
-        SoundCloud.Hide()
-        YTMusic.Hide()
-        Videos.Hide()
-        YouTube.Hide()
-        Netflix.Hide()
-        AmazonPrimeVideo.Hide()
-        Sky.Hide()
-        Disney.Hide()
-        Cloud.Hide()
-        iCloud.Hide()
-        OneDrive.Hide()
-        Dropbox.Hide()
-        GoogleDrive.Hide()
-        Devices.Hide()
-        Router.Hide()
-        NAS.Hide()
-        Important.Hide()
-        Copilot.Hide()
-        AppleMusic.Hide()
-        Discord.Hide()
-        Teams.Hide()
-        Snapchat.Hide()
-        WhatsApp.Hide()
-        Chats.Hide()
-        Fitness.Hide()
-        GarminConnect.Hide()
-        PolarFlow.Hide()
-        Strava.Hide()
-
-
-
-
+    Private Sub BackToServices_Click(sender As Object, e As EventArgs) Handles BackToServices.Click
+        ShowRouters(False)
+        Router.Select()
     End Sub
 
     Private Sub NAS_Click(sender As Object, e As EventArgs) Handles NAS.Click
@@ -455,55 +413,7 @@ veya bununla alışveriş yapabileceğinizi unutmayın.
 Ücretli reklam"
             ManualConnection.Text = "Bunun yerine IP adresini girin"
         End If
-        RouterQuestion.Hide()
-        ASUS.Hide()
-        FRITZBox.Hide()
-        Synology.Hide()
-        tplink.Hide()
-        Cisco.Hide()
-        DLink.Hide()
-        TelekomSpeedport.Hide()
-        Vodafone.Hide()
-        ManualConnection.Hide()
-        AI.Show()
-        ChatGPT.Show()
-        DALLE.Show()
-        ImageCreator.Show()
-        Soundraw.Show()
-        Music.Show()
-        Spotify.Show()
-        AmazonMusic.Show()
-        SoundCloud.Show()
-        YTMusic.Show()
-        Videos.Show()
-        YouTube.Show()
-        Netflix.Show()
-        AmazonPrimeVideo.Show()
-        Sky.Show()
-        Disney.Show()
-        Cloud.Show()
-        iCloud.Show()
-        OneDrive.Show()
-        Dropbox.Show()
-        GoogleDrive.Show()
-        Devices.Show()
-        Router.Show()
-        NAS.Show()
-        Important.Show()
-        Copilot.Show()
-        AppleMusic.Show()
-        Discord.Show()
-        Teams.Show()
-        Snapchat.Show()
-        WhatsApp.Show()
-        Fitness.Show()
-        GarminConnect.Show()
-        PolarFlow.Show()
-        Strava.Show()
-
-
-
-
+        ShowRouters(False)
     End Sub
 
     Private Sub ASUS_Click(sender As Object, e As EventArgs) Handles ASUS.Click
@@ -560,59 +470,6 @@ veya bununla alışveriş yapabileceğinizi unutmayın.
         EnterIPAdress.ShowDialog()
     End Sub
 
-    Private Sub Cancel_Click(sender As Object, e As EventArgs)
-        RouterQuestion.Hide()
-        ASUS.Hide()
-        FRITZBox.Hide()
-        Synology.Hide()
-        tplink.Hide()
-        Cisco.Hide()
-        DLink.Hide()
-        TelekomSpeedport.Hide()
-        Vodafone.Hide()
-        ManualConnection.Hide()
-        AI.Show()
-        ChatGPT.Show()
-        DALLE.Show()
-        ImageCreator.Show()
-        Soundraw.Show()
-        Music.Show()
-        Spotify.Show()
-        AmazonMusic.Show()
-        SoundCloud.Show()
-        YTMusic.Show()
-        Videos.Show()
-        YouTube.Show()
-        Netflix.Show()
-        AmazonPrimeVideo.Show()
-        Sky.Show()
-        Disney.Show()
-        Cloud.Show()
-        iCloud.Show()
-        OneDrive.Show()
-        Dropbox.Show()
-        GoogleDrive.Show()
-        Devices.Show()
-        Router.Show()
-        NAS.Show()
-        Important.Show()
-        Copilot.Show()
-        AppleMusic.Show()
-        Chats.Show()
-        Discord.Show()
-        Snapchat.Show()
-        WhatsApp.Show()
-        Teams.Show()
-        Chats.Show()
-        Fitness.Show()
-        GarminConnect.Show()
-        PolarFlow.Show()
-        Strava.Show()
-
-
-
-    End Sub
-
     Private Sub Discord_Click(sender As Object, e As EventArgs) Handles Discord.Click
         Form1.AddNewTab("https://discord.com/app")
         Close()
@@ -646,12 +503,5 @@ veya bununla alışveriş yapabileceğinizi unutmayın.
     Private Sub Strava_Click(sender As Object, e As EventArgs) Handles Strava.Click
         Form1.AddNewTab("https://www.strava.com/")
         Close()
-    End Sub
-
-    Private Sub Important_SizeChanged(sender As Object, e As EventArgs) Handles Important.SizeChanged
-        Me.Width = Important.Width + 30
-        If Me.Width <= Disney.Right + 30 Then
-            Me.Width = Disney.Right + Disney.Width + 0
-        End If
     End Sub
 End Class

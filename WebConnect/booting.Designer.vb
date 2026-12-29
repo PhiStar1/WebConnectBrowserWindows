@@ -1,6 +1,6 @@
-﻿
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class booting
-    Inherits System.Windows.Forms.Form
+    Inherits ModernForm
 
     'Das Formular überschreibt den Löschvorgang, um die Komponentenliste zu bereinigen.
     <System.Diagnostics.DebuggerNonUserCode()>
@@ -23,86 +23,68 @@ Partial Class booting
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(booting))
-        bootprogress = New ProgressBar()
-        Label1 = New Label()
-        PictureBox1 = New PictureBox()
         Label2 = New Label()
-        CType(PictureBox1, ComponentModel.ISupportInitialize).BeginInit()
+        Label1 = New Label()
+        bootprogress = New GlobeView()
         SuspendLayout()
-        ' 
-        ' bootprogress
-        ' 
-        bootprogress.BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        bootprogress.Location = New Point(1, 155)
-        bootprogress.MarqueeAnimationSpeed = 0
-        bootprogress.Name = "bootprogress"
-        bootprogress.Size = New Size(428, 43)
-        bootprogress.TabIndex = 0
-        bootprogress.UseWaitCursor = True
-        ' 
-        ' Label1
-        ' 
-        Label1.AutoSize = True
-        Label1.ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        Label1.Location = New Point(12, 72)
-        Label1.Name = "Label1"
-        Label1.Size = New Size(283, 50)
-        Label1.TabIndex = 1
-        Label1.Text = "Booting WebConnect v2025.06.11" & vbCrLf & "Wait a moment!!!"
-        Label1.UseWaitCursor = True
-        ' 
-        ' PictureBox1
-        ' 
-        PictureBox1.Image = CType(resources.GetObject("PictureBox1.Image"), Image)
-        PictureBox1.Location = New Point(12, 12)
-        PictureBox1.Name = "PictureBox1"
-        PictureBox1.Size = New Size(48, 47)
-        PictureBox1.TabIndex = 2
-        PictureBox1.TabStop = False
-        PictureBox1.UseWaitCursor = True
         ' 
         ' Label2
         ' 
-        Label2.AutoSize = True
-        Label2.Font = New Font("Segoe UI", 20F)
-        Label2.Location = New Point(80, 9)
-        Label2.Name = "Label2"
-        Label2.Size = New Size(349, 54)
-        Label2.TabIndex = 3
-        Label2.Text = "WebConnect 2025"
+        Label2.BackColor = Theme.Chrome
+        Label2.Font = Theme.HeadingFont(26)
+        Label2.ForeColor = Theme.Ink
+        Label2.Location = New Point(0, 34)
+        Label2.Size = New Size(440, 52)
+        Label2.Text = "WebConnect"
+        Label2.TextAlign = ContentAlignment.MiddleCenter
         Label2.UseWaitCursor = True
+        Label2.Name = "Label2"
+        Label2.TabIndex = 0
+        ' 
+        ' Label1
+        ' 
+        Label1.BackColor = Theme.Chrome
+        Label1.Font = Theme.UiFont(10)
+        Label1.ForeColor = Theme.Muted
+        Label1.Location = New Point(0, 86)
+        Label1.Size = New Size(440, 24)
+        Label1.Text = ""
+        Label1.TextAlign = ContentAlignment.MiddleCenter
+        Label1.UseWaitCursor = True
+        Label1.Name = "Label1"
+        Label1.TabIndex = 1
+        ' 
+        ' bootprogress
+        ' 
+        bootprogress.Horizon = 0.86F
+        bootprogress.Location = New Point(0, 136)
+        bootprogress.Size = New Size(440, 164)
+        bootprogress.UseWaitCursor = True
+        bootprogress.Name = "bootprogress"
+        bootprogress.TabIndex = 2
         ' 
         ' booting
         ' 
-        AutoScaleDimensions = New SizeF(10F, 25F)
-        AutoScaleMode = AutoScaleMode.Font
-        AutoValidate = AutoValidate.EnablePreventFocusChange
-        BackColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        ClientSize = New Size(430, 161)
-        ControlBox = False
-        Controls.Add(Label2)
-        Controls.Add(PictureBox1)
-        Controls.Add(Label1)
+        AutoScaleDimensions = New SizeF(96F, 96F)
+        AutoScaleMode = AutoScaleMode.Dpi
+        BackColor = Theme.Chrome
+        ClientSize = New Size(440, 300)
         Controls.Add(bootprogress)
-        Cursor = Cursors.WaitCursor
-        ForeColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        FormBorderStyle = FormBorderStyle.None
+        Controls.Add(Label2)
+        Controls.Add(Label1)
+        ControlBox = False
         Icon = CType(resources.GetObject("$this.Icon"), Icon)
-        MaximizeBox = False
-        Name = "booting"
-        RightToLeft = RightToLeft.No
-        ShowIcon = False
+        ShowInTaskbar = True
         StartPosition = FormStartPosition.CenterScreen
-        Text = "Booting WebConnect... Please wait"
         TopMost = True
         UseWaitCursor = True
-        CType(PictureBox1, ComponentModel.ISupportInitialize).EndInit()
+        Name = "booting"
+        Text = "Booting WebConnect... Please wait"
         ResumeLayout(False)
         PerformLayout()
     End Sub
 
-    Friend WithEvents bootprogress As ProgressBar
-    Friend WithEvents Label1 As Label
-    Friend WithEvents PictureBox1 As PictureBox
     Friend WithEvents Label2 As Label
+    Friend WithEvents Label1 As Label
+    Friend WithEvents bootprogress As GlobeView
 End Class

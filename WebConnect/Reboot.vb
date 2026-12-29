@@ -67,33 +67,6 @@ ve kaydedilmemiş dosyalar kaybolacaktır."
             RebootWebConnect.Text = "Yeniden Başlat"
 
         End If
-        UIArrangement()
-    End Sub
-    Private Sub UIArrangement()
-        Dim targetWidth As Integer = Math.Max(Me.Header.Right + 40, Me.Description.Width + 40)
-
-        ' Langsames Anpassen der Breite
-        While Me.Width <> targetWidth
-            If Me.Width < targetWidth Then
-                Me.Width += 1
-            Else
-                Me.Width -= 1
-            End If
-            ' Optional: kleine Pause, um die Animation sichtbar zu machen
-            Application.DoEvents()
-        End While
-        While RebootWebConnect.Right > Me.Width - 20
-            RebootWebConnect.Left -= 1
-        End While
-        While RebootWebConnect.Right < Me.Width - 20
-            RebootWebConnect.Left += 1
-        End While
-        While Cancel.Right > RebootWebConnect.Left - 20
-            Cancel.Left -= 1
-        End While
-        While Cancel.Right < RebootWebConnect.Left - 20
-            Cancel.Left += 1
-        End While
     End Sub
     Private Function Reboot()
         Application.Restart()

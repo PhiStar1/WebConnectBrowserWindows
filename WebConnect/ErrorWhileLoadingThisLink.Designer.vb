@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class ErrorWhileLoadingThisLink
-    Inherits System.Windows.Forms.Form
+    Inherits ModernForm
 
     'Das Formular überschreibt den Löschvorgang, um die Komponentenliste zu bereinigen.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,58 +20,78 @@ Partial Class ErrorWhileLoadingThisLink
     'Hinweis: Die folgende Prozedur ist für den Windows Form-Designer erforderlich.
     'Das Bearbeiten ist mit dem Windows Form-Designer möglich.  
     'Das Bearbeiten mit dem Code-Editor ist nicht möglich.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        ErrorIcon = New Label()
-        Label1 = New Label()
-        Label2 = New Label()
+        Label1 = New HeadingLabel()
+        Label2 = New ActionButton()
+        Actions = New FlowLayoutPanel()
+        Root = New TableLayoutPanel()
+        Actions.SuspendLayout()
+        Root.SuspendLayout()
         SuspendLayout()
-        ' 
-        ' ErrorIcon
-        ' 
-        ErrorIcon.AutoSize = True
-        ErrorIcon.Font = New Font("Segoe UI", 40F)
-        ErrorIcon.Location = New Point(12, 9)
-        ErrorIcon.Name = "ErrorIcon"
-        ErrorIcon.Size = New Size(68, 106)
-        ErrorIcon.TabIndex = 0
-        ErrorIcon.Text = "!"
         ' 
         ' Label1
         ' 
-        Label1.AutoSize = True
-        Label1.Font = New Font("Segoe UI", 20F)
-        Label1.Location = New Point(99, 26)
+        Label1.Text = "Dieser Link kann aktuell nicht geöffnet werden"
         Label1.Name = "Label1"
-        Label1.Size = New Size(454, 108)
-        Label1.TabIndex = 1
-        Label1.Text = "Dieser Link kann aktuell " & vbCrLf & "  nicht geöffnet werden"
+        Label1.TabIndex = 0
         ' 
         ' Label2
         ' 
-        Label2.AutoSize = True
-        Label2.Font = New Font("Microsoft Sans Serif", 9F, FontStyle.Bold)
-        Label2.Location = New Point(517, 184)
-        Label2.Name = "Label2"
-        Label2.Size = New Size(38, 22)
-        Label2.TabIndex = 3
+        Label2.Primary = True
         Label2.Text = "OK"
+        Label2.Name = "Label2"
+        Label2.TabIndex = 1
+        ' 
+        ' Actions
+        ' 
+        Actions.AutoSize = True
+        Actions.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Actions.Controls.Add(Label2)
+        Actions.Anchor = AnchorStyles.Right
+        Actions.FlowDirection = FlowDirection.RightToLeft
+        Actions.Margin = New Padding(0, 18, 0, 0)
+        Actions.WrapContents = False
+        Actions.Name = "Actions"
+        Actions.TabIndex = 2
+        ' 
+        ' Root
+        ' 
+        Root.AutoSize = True
+        Root.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Root.ColumnCount = 1
+        Root.ColumnStyles.Add(New ColumnStyle())
+        Root.Controls.Add(Label1, 0, 0)
+        Root.Controls.Add(Actions, 0, 1)
+        Root.RowCount = 2
+        Root.RowStyles.Add(New RowStyle())
+        Root.RowStyles.Add(New RowStyle())
+        Root.Location = New Point(0, 0)
+        Root.Padding = New Padding(28, 18, 28, 26)
+        Root.Name = "Root"
+        Root.TabIndex = 3
         ' 
         ' ErrorWhileLoadingThisLink
         ' 
-        AutoScaleDimensions = New SizeF(10F, 25F)
-        AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(568, 218)
-        Controls.Add(Label2)
-        Controls.Add(Label1)
-        Controls.Add(ErrorIcon)
+        AutoScaleDimensions = New SizeF(96F, 96F)
+        AutoScaleMode = AutoScaleMode.Dpi
+        AcceptButton = Label2
+        CancelButton = Label2
+        AutoSize = True
+        AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Controls.Add(Root)
         Name = "ErrorWhileLoadingThisLink"
         Text = "Fehler | Link kann nicht geöffnet werden"
+        Root.ResumeLayout(False)
+        Root.PerformLayout()
+        Actions.ResumeLayout(False)
+        Actions.PerformLayout()
         ResumeLayout(False)
         PerformLayout()
     End Sub
 
-    Friend WithEvents ErrorIcon As Label
-    Friend WithEvents Label1 As Label
-    Friend WithEvents Label2 As Label
+    Friend WithEvents Label1 As HeadingLabel
+    Friend WithEvents Label2 As ActionButton
+    Friend WithEvents Actions As FlowLayoutPanel
+    Friend WithEvents Root As TableLayoutPanel
 End Class
